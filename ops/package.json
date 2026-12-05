@@ -1,0 +1,26 @@
+{
+  "name": "@ownd/ops",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@ckb-ccc/core": "1.24.0",
+    "@ckb-ccc/spore": "1.6.17",
+    "@ownd/chain": "workspace:*",
+    "@ownd/core": "workspace:*",
+    "@ownd/fiber": "workspace:*",
+    "@ownd/wallet": "workspace:*",
+    "@ownd/builds": "workspace:*",
+    "@ownd/play-token": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
