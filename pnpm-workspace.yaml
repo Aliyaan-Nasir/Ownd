@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "ops"
+  - "examples/*"
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

@@ -1,0 +1,28 @@
+{
+  "name": "ownd",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.7.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node --no-deprecation --import tsx ops/src/dev.ts",
+    "ops": "pnpm --filter @ownd/ops exec tsx",
+    "test": "pnpm -r --workspace-concurrency=1 --reporter-hide-prefix test",
+    "typecheck": "pnpm -r typecheck",
+    "verify": "node --no-deprecation --import tsx ops/src/verify.ts",
+    "lint": "eslint . && pnpm --filter @ownd/web lint",
+    "lint:root": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}
