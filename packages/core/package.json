@@ -1,0 +1,24 @@
+{
+  "name": "@ownd/core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@ownd/play-token": "workspace:*",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
