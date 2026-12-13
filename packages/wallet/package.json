@@ -1,0 +1,29 @@
+{
+  "name": "@ownd/wallet",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./diagnostics": "./src/diagnostics.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ckb-ccc/core": "1.24.0",
+    "@ckb-ccc/spore": "1.6.17",
+    "@nervosnetwork/fiber-js": "0.10.1",
+    "@noble/curves": "2.5.0",
+    "@ownd/core": "workspace:*",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.9",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
