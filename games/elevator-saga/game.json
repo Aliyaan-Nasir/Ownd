@@ -1,0 +1,18 @@
+{
+  "slug": "elevator-saga",
+  "title": "Elevator Saga",
+  "blurb": "The elevator programming game: write JavaScript to move people up and down a building as efficiently as you can. 18 challenges.",
+  "developer": "pilot-2",
+  "authorCredit": "Magnus Wolffelt",
+  "licenceSpdx": "MIT",
+  "sourceUrl": "https://github.com/magwo/elevatorsaga",
+  "sourceCommit": "220fe48515f576f266dcb1b97e8de91734ae1d2a",
+  "permission": "granted",
+  "permissionStatement": "Listed with the permission of its author, Magnus Wolffelt, under its MIT licence, with credit.",
+  "attribution": "Elevator Saga by Magnus Wolffelt. MIT License, Copyright (c) 2015 Magnus Wolffelt. Source: github.com/magwo/elevatorsaga. Icons: Font Awesome 4.1 by Dave Gandy (OFL 1.1 / MIT).",
+  "priceCents": 300,
+  "medianMinutes": 147,
+  "freeMinutes": 10,
+  "idleTimeoutS": 120,
+  "viewport": { "width": 1240, "height": 500 }
+}

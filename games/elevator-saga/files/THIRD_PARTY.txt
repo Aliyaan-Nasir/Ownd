@@ -1,0 +1,9 @@
+Elevator Saga bundles the following third-party software (each file keeps its own header).
+
+- jQuery 2.1.1 - MIT License - Copyright jQuery Foundation and other contributors.
+- lodash - MIT License - Copyright JS Foundation and other contributors.
+- Riot.js - MIT License - Copyright Muut Inc. and other contributors.
+- CodeMirror - MIT License - Copyright (C) by Marijn Haverbeke and others.
+- highlight.js - BSD-3-Clause - Copyright (c) Ivan Sagalaev.
+- Font Awesome 4.1 by Dave Gandy - font: SIL OFL 1.1; CSS: MIT License.
+- unobservable.js - by Magnus Wolffelt, covered by this repository's MIT licence (LICENSE.txt).
