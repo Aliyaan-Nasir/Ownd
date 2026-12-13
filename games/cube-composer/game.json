@@ -1,0 +1,18 @@
+{
+  "slug": "cube-composer",
+  "title": "Cube Composer",
+  "blurb": "A puzzle game inspired by functional programming: compose functions to transform stacks of cubes into the target pattern. 25 levels.",
+  "developer": "pilot-1",
+  "authorCredit": "David Peter",
+  "licenceSpdx": "MIT",
+  "sourceUrl": "https://github.com/sharkdp/cube-composer",
+  "sourceCommit": "83e5b66b05bd66b6ece56fd1b484f8cc73e136b1",
+  "permission": "granted",
+  "permissionStatement": "Listed with the permission of its author, David Peter, under its MIT licence, with credit.",
+  "attribution": "Cube Composer by David Peter. MIT License, Copyright (c) 2015-2016 David Peter. Source: github.com/sharkdp/cube-composer. Includes Sortable (MIT) and PureScript libraries (BSD-3-Clause, MIT).",
+  "priceCents": 100,
+  "medianMinutes": 60,
+  "freeMinutes": 10,
+  "idleTimeoutS": 60,
+  "viewport": { "width": 820, "height": 816 }
+}

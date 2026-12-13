@@ -1,0 +1,11 @@
+Cube Composer bundles the following libraries in dist/main.js.
+
+Sortable 1.14.0 - MIT License - Copyright (c) 2019 All contributors to Sortable (https://github.com/SortableJS/Sortable).
+PureScript libraries (compiled into dist/main.js), per their bower packages:
+- purescript-arrays, purescript-console, purescript-enums, purescript-foldable-traversable, purescript-integers, purescript-math, purescript-strings: BSD-3-Clause, Copyright (c) the PureScript contributors.
+- purescript-nullable: MIT License.
+- purescript-isometric: MIT License, Copyright (c) David Peter.
+- purescript-dom, purescript-maps: archived upstream; distributed under the PureScript contributors' terms (BSD-3-Clause / MIT) at the time of the build.
+
+The full text of the MIT License is in LICENSE.
+BSD-3-Clause: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the copyright notice, this list of conditions and the disclaimer are retained; the names of the contributors may not be used to endorse derived products without permission; THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

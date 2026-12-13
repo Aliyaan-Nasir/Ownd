@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>cube composer</title>
+        <meta name="author" content="David Peter">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="A puzzle game inspired by functional programming.">
+        <link rel="stylesheet" type="text/css" href="dist/main.css">
+        <link rel="icon" type="image/png" href="img/favicon-196.png" sizes="196x196">
+        <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
+    </head>
+    <body>
+        <div id="container">
+            <div id="logo"><img src="img/cube-composer.svg" width="200" height="35" alt="cube composer"></div>
+            <div id="panel">
+                <b>Choose level:</b><br>
+                <select id="levels"></select>
+                <b>Goal:</b>
+                <div id="goal"></div>
+                <p id="help"></p>
+            </div>
+            <div id="message">
+                <span id="solved" class="animated">Solved ✓</span>
+                <div class="buttons"><a id="nextlevel" class="button"><u>N</u>ext level</a></div>
+            </div>
+            <canvas id="canvas" width="1600" height="860"></canvas>
+            <div id="controls">
+                <div class="controlBox left">
+                    <ul id="available" class="sortable"></ul>
+                </div>
+                <div class="controlBox right">
+                    <ul id="program" class="sortable"></ul>
+                    <div class="buttons">
+                        <a class="button" id="reset"><u>R</u>eset</a>
+                    </div>
+                </div>
+            </div>
+            <p class="footer">
+                A game by David Peter. Source code: github.com/sharkdp/cube-composer (MIT).<br>
+            </p>
+        </div>
+
+        <script>window.ga = function () {};</script>
+        <script type="text/javascript" src="dist/main.js"></script>
+        <script>/* Ownd SDK hook (optional): report the current level so the developer dashboard can show drop-off by level. */(function(){var last=-1;setInterval(function(){var s=document.getElementById("levels");if(!s||!window.ownd)return;var i=s.selectedIndex;if(i>=0&&i!==last){last=i;window.ownd.level(i+1);}},2000);})();</script>
+    </body>
+</html>
