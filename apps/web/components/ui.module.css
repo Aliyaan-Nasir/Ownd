@@ -1,0 +1,772 @@
+@layer base, ui;
+
+@layer ui {
+  /* ---------- buttons ---------- */
+  .btn {
+    --h: 42px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: var(--h);
+    padding: 0 var(--s-5);
+    /* The app frame sets a rounded rectangle; elsewhere buttons stay pills. */
+    border-radius: var(--btn-radius, var(--r-pill));
+    border: 1px solid transparent;
+    font-size: var(--t-base);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      transform var(--dur) var(--ease),
+      opacity var(--dur) var(--ease);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Gold with an inner highlight, a cast-metal sheen and a soft gold lift. */
+  .primary {
+    background-color: var(--accent);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%);
+    border-color: var(--accent-strong);
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 1px 2px rgba(22, 20, 15, 0.16),
+      0 8px 24px -8px rgba(201, 154, 69, 0.6);
+  }
+
+  .primary:hover:not(:disabled) {
+    background-color: var(--accent-strong);
+  }
+
+  .primary:focus-visible {
+    outline-color: var(--text-1);
+  }
+
+  .secondary {
+    background: var(--glass);
+    border-color: var(--hairline-strong);
+    color: var(--text-1);
+    box-shadow: var(--highlight), 0 1px 2px rgba(22, 20, 15, 0.05);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .secondary:hover:not(:disabled) {
+    background: var(--sunken);
+    border-color: var(--hairline-bright);
+  }
+
+  .secondary:active:not(:disabled) {
+    background: var(--sunken-2);
+  }
+
+  .ghost {
+    background: transparent;
+    color: var(--text-2);
+  }
+
+  .ghost:hover:not(:disabled) {
+    background: var(--hover);
+    color: var(--text-1);
+  }
+
+  .danger {
+    background: transparent;
+    border-color: rgba(168, 56, 13, 0.35);
+    color: var(--danger);
+  }
+
+  .danger:hover:not(:disabled) {
+    background: var(--danger-soft);
+  }
+
+  .sm {
+    --h: 34px;
+    padding: 0 var(--s-3);
+    font-size: var(--t-sm);
+  }
+
+  .lg {
+    --h: 52px;
+    padding: 0 var(--s-6);
+    font-size: var(--t-md);
+  }
+
+  .block {
+    width: 100%;
+  }
+
+  .icon {
+    --h: 36px;
+    width: var(--h);
+    padding: 0;
+    border-radius: var(--r-sm);
+  }
+
+  /* ---------- labels ---------- */
+  .testnet {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 24px;
+    padding: 0 10px 0 9px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    color: var(--text-2);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .testnet::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px var(--ok-soft);
+  }
+
+  .mainnet {
+    border-color: var(--accent-line);
+    color: var(--text-1);
+  }
+
+  .mainnet::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 9px;
+    border-radius: var(--r-pill);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    background: rgba(22, 20, 15, 0.07);
+    color: var(--text-2);
+  }
+
+  .pillAccent {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .pillOk {
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+
+  .pillWarn {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* ---------- spinner ---------- */
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    opacity: 0.85;
+    animation: spin 0.8s linear infinite;
+    flex: none;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: none;
+      border-right-color: currentColor;
+      opacity: 0.5;
+    }
+  }
+
+  /* ---------- hash and copy ---------- */
+  .hash {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--text-2);
+  }
+
+  .copy {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-3);
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+
+  .copy:hover {
+    background: rgba(22, 20, 15, 0.08);
+    color: var(--text-1);
+  }
+
+  .copied {
+    color: var(--ok);
+  }
+
+  /* ---------- fields ---------- */
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .fieldLabel {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  .fieldHint {
+    font-size: var(--t-xs);
+    color: var(--text-3);
+    line-height: 1.45;
+  }
+
+  .fieldError {
+    font-size: var(--t-xs);
+    color: var(--danger);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--text-1);
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+
+  .input::placeholder {
+    color: var(--text-3);
+  }
+
+  .input:hover {
+    border-color: var(--hairline-bright);
+  }
+
+  .input:focus-visible {
+    outline: none;
+    border-color: var(--accent-text);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .input[aria-invalid="true"] {
+    border-color: rgba(168, 56, 13, 0.5);
+  }
+
+  textarea.input {
+    min-height: 92px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  /* ---------- segmented choices: a track with a raised white pill on the chosen option ---------- */
+  .segments {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--hairline);
+    border-radius: calc(var(--r-control) + 2px);
+    background: var(--sunken);
+  }
+
+  .segment {
+    min-width: 64px;
+    height: 34px;
+    padding: 0 var(--s-4);
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--text-2);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+
+  .segment:hover {
+    color: var(--text-1);
+  }
+
+  .segment[aria-pressed="true"],
+  .segment[aria-checked="true"] {
+    background: var(--raised);
+    color: var(--text-1);
+    box-shadow: var(--highlight), 0 0 0 1px var(--hairline-strong), 0 1px 3px rgba(22, 20, 15, 0.08);
+  }
+
+  /* ---------- surfaces: a gradient hairline edge, an inner highlight and long soft shadows ---------- */
+  .surface,
+  .card,
+  .panel,
+  .statRow {
+    --surface-fill: var(--surface);
+    position: relative;
+    border: 1px solid transparent;
+    border-radius: var(--r-surface);
+    background:
+      linear-gradient(var(--surface-fill), var(--surface-fill)) padding-box,
+      linear-gradient(160deg, var(--edge-from), var(--edge-to) 38%, var(--edge-to) 70%, rgba(201, 154, 69, 0.22)) border-box;
+    box-shadow: var(--highlight), var(--shadow-soft);
+  }
+
+  /* A raised surface: dialogs and cards that float above the page. */
+  .lift {
+    box-shadow: var(--highlight), var(--shadow-lift);
+  }
+
+  /* A flat well inside a surface: paths, terms, nested rows. */
+  .well {
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  }
+
+  /* ---------- skeleton: a quiet pulse that holds the content's place ---------- */
+  .skeleton {
+    display: block;
+    max-width: 100%;
+    border-radius: var(--r-sm);
+    background: var(--hover);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+
+  /* ---------- page header: the display serif with a vertical ink gradient ---------- */
+  .pageHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-4) var(--s-6);
+    flex-wrap: wrap;
+    padding-bottom: var(--s-2);
+    margin-bottom: var(--s-6);
+  }
+
+  .pageHeaderText {
+    display: grid;
+    gap: var(--s-2);
+    min-width: 0;
+    max-width: 72ch;
+  }
+
+  .eyebrow {
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--accent-text);
+  }
+
+  /*
+   * The gradient paints only inside the element's box, and display type is set tighter than its glyphs: the room above
+   * and below, given back by negative margins, keeps descenders painted without moving the layout.
+   */
+  .gradientText {
+    background: linear-gradient(180deg, var(--text-1) 30%, var(--headline-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-block: 0.06em 0.24em;
+    margin-block: -0.06em -0.24em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .pageTitle {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: clamp(36px, 4vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--text-1);
+    text-wrap: balance;
+  }
+
+  .pageDescription {
+    max-width: 64ch;
+    font-size: var(--t-base);
+    color: var(--text-2);
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .pageActions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    flex-wrap: wrap;
+  }
+
+  /* ---------- stat row: figures in one surface, ruled by hairlines ---------- */
+  .statRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: var(--s-5) var(--s-6);
+    border-left: 1px solid var(--hairline);
+    margin-left: -1px;
+    border-top: 1px solid var(--hairline);
+    margin-top: -1px;
+  }
+
+  .statLabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--text-3);
+  }
+
+  .statIcon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .statValue {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--t-2xl);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-1);
+    white-space: nowrap;
+  }
+
+  .statAccent {
+    color: var(--accent-text);
+  }
+
+  .statOk {
+    color: var(--ok);
+  }
+
+  .statNote {
+    margin: 0;
+    font-size: var(--t-xs);
+    color: var(--text-3);
+    line-height: 1.45;
+  }
+
+  /* A thin gold meter under a figure: share of something real (owned, used). */
+  .statBar {
+    margin: auto 0 0;
+    height: 4px;
+    border-radius: var(--r-pill);
+    background: var(--sunken-2);
+    overflow: hidden;
+  }
+
+  .statBar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+    transition: width var(--dur-2) var(--ease-out);
+  }
+
+  /* ---------- panel: a surface with a title row ---------- */
+  .panel {
+    padding: var(--s-6);
+    min-width: 0;
+  }
+
+  .panelHead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    margin-bottom: var(--s-5);
+  }
+
+  .panelHead > div:first-child {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  .panelTitle {
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: var(--text-1);
+  }
+
+  .panelDescription {
+    margin-top: 4px;
+    font-size: var(--t-sm);
+    line-height: 1.55;
+    color: var(--text-3);
+  }
+
+  .panelActions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    flex: none;
+  }
+
+  /* ---------- empty state: a dashed well with an icon, a title and the next step ---------- */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-12) var(--s-6);
+    border: 1px dashed var(--hairline-bright);
+    border-radius: var(--r-md);
+    text-align: center;
+  }
+
+  .emptyCompact {
+    gap: var(--s-3);
+    padding: var(--s-8) var(--s-5);
+  }
+
+  .emptyIcon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    box-shadow: var(--highlight);
+  }
+
+  .emptyText {
+    display: grid;
+    gap: var(--s-2);
+    max-width: 30rem;
+  }
+
+  .emptyTitle {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--text-1);
+  }
+
+  .emptyDescription {
+    font-size: var(--t-sm);
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .empty a:not(.btn) {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  /* ---------- note: context a person should know; never an error unless its tone says so ---------- */
+  .note {
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: var(--t-sm);
+    line-height: 1.55;
+  }
+
+  .note > svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-deep);
+  }
+
+  .noteBody {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .noteAccent {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--text-1);
+  }
+
+  .noteWarn {
+    border-color: rgba(127, 83, 9, 0.3);
+    background: var(--warn-soft);
+    color: var(--text-1);
+  }
+
+  .noteWarn > svg {
+    color: var(--warn);
+  }
+
+  .noteDanger {
+    border-color: rgba(168, 56, 13, 0.3);
+    background: var(--danger-soft);
+    color: var(--text-1);
+  }
+
+  .noteDanger > svg {
+    color: var(--danger);
+  }
+
+  .noteAction {
+    flex: none;
+    align-self: center;
+  }
+
+  /* ---------- small things ---------- */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    box-shadow: var(--highlight);
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+  }
+
+  /* An icon in a soft gold disc, beside a title. */
+  .chip {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    box-shadow: var(--highlight);
+  }
+
+  /* A data table inside a surface: hairline rows, quiet head, hover tint. */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-sm);
+  }
+
+  .table th,
+  .table td {
+    padding: var(--s-3) var(--s-4);
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .table thead th {
+    border-top: 0;
+    padding-top: var(--s-2);
+    padding-bottom: var(--s-2);
+    color: var(--text-3);
+    font-size: var(--t-xs);
+    font-weight: 600;
+  }
+
+  .table tbody tr {
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .table tbody tr:hover {
+    background: var(--hover);
+  }
+
+  @media (max-width: 620px) {
+    .panel {
+      padding: var(--s-5);
+    }
+    .stat {
+      padding: var(--s-4) var(--s-5);
+    }
+    .empty {
+      padding: var(--s-10) var(--s-5);
+    }
+  }
+}
