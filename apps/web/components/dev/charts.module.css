@@ -1,0 +1,271 @@
+.card {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.sub {
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+}
+
+.toggle {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--glass);
+  box-shadow: var(--highlight);
+  color: var(--text-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.toggle:hover {
+  background: var(--sunken);
+  color: var(--text-1);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Series: A deep gold, B dark grey. */
+.fillA {
+  fill: var(--accent-deep);
+  background: var(--accent-deep);
+}
+
+.fillB {
+  fill: var(--text-2);
+  background: var(--text-2);
+}
+
+/* The area under the curve fades from gold to nothing. */
+.fadeTop {
+  stop-color: var(--accent);
+  stop-opacity: 0.3;
+}
+
+.fadeBottom {
+  stop-color: var(--accent);
+  stop-opacity: 0.02;
+}
+
+.line {
+  fill: none;
+  stroke: var(--accent-deep);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dot {
+  fill: var(--accent-deep);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.range {
+  fill: var(--sunken-2);
+  stroke: var(--hairline-bright);
+  stroke-width: 1;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.lineKey {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  flex: none;
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.plot svg:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.tick {
+  fill: var(--text-3);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  fill: var(--text-2);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.labelStrong {
+  fill: var(--text-1);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.gridLine {
+  stroke: var(--hairline);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.axisLine {
+  stroke: var(--hairline-bright);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.refLine {
+  stroke: var(--text-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  shape-rendering: crispEdges;
+}
+
+.crosshair {
+  stroke: var(--text-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+
+.bar {
+  transition: opacity var(--dur) var(--ease);
+}
+
+.barHit {
+  fill: transparent;
+  cursor: default;
+}
+
+.dim .bar {
+  opacity: 0.45;
+}
+
+.dim .barActive {
+  opacity: 1;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 140px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-pop);
+  pointer-events: none;
+  font-size: var(--t-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+.tooltipTitle {
+  margin-bottom: 4px;
+  color: var(--text-3);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tooltipRow strong {
+  color: var(--text-1);
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: right;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+
+.table th {
+  color: var(--text-3);
+  font-weight: 600;
+  font-size: var(--t-xs);
+}
+
+.tableWrap {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+}
+
+.emptyPlot {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-md);
+  color: var(--text-3);
+  font-size: var(--t-sm);
+  text-align: center;
+  padding: var(--s-6);
+}
+
