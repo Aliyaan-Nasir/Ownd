@@ -1,0 +1,48 @@
+{
+  "name": "@ownd/web",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 43000",
+    "dev:mock": "NEXT_PUBLIC_OWND_MOCK=1 next dev --port 43000",
+    "build": "next build",
+    "start": "next start --port 43000",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@ckb-ccc/connector-react": "2.3.1",
+    "@ckb-ccc/core": "1.24.0",
+    "@ownd/core": "workspace:*",
+    "@ownd/wallet": "workspace:*",
+    "next": "16.2.6",
+    "qr": "0.7.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/postcss": "4.3.4",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.10.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.2.6",
+    "fake-indexeddb": "6.2.9",
+    "jsdom": "26.1.0",
+    "tailwindcss": "4.3.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}
