@@ -1,0 +1,69 @@
+/* A shared component: in the ui layer, so a page's own class always wins (see app/globals.css). */
+@layer base, ui;
+
+@layer ui {
+  .ring {
+    position: relative;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .ring svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .track {
+    stroke: var(--sunken-2);
+  }
+
+  .free {
+    fill: var(--accent-soft);
+    stroke: var(--accent-deep);
+    stroke-linejoin: round;
+  }
+
+  .paid {
+    fill: var(--accent);
+  }
+
+  .full {
+    stroke: var(--accent);
+  }
+
+  .notch {
+    stroke: var(--text-3);
+    stroke-width: 1;
+    stroke-linecap: round;
+  }
+
+  .label {
+    position: relative;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .owned svg {
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 28%, transparent));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .owned svg {
+      animation: glow 2.4s var(--ease) 1;
+    }
+  }
+
+  @keyframes glow {
+    0% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    40% {
+      filter: drop-shadow(0 0 28px color-mix(in srgb, var(--accent) 55%, transparent));
+    }
+    100% {
+      filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 28%, transparent));
+    }
+  }
+}

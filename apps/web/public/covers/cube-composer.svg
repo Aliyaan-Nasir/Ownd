@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0" stop-color="#231c30"/>
+      <stop offset="1" stop-color="#120f19"/>
+    </radialGradient>
+    <symbol id="c" viewBox="0 0 100 100">
+      <rect x="2" y="2" width="96" height="96" rx="12"/>
+    </symbol>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <path d="M180 820 h520 M900 820 h520" stroke="#3a3149" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <rect x="210" y="710" width="96" height="96" rx="14" fill="#e76f51"/>
+    <rect x="210" y="604" width="96" height="96" rx="14" fill="#f4a261"/>
+    <rect x="320" y="710" width="96" height="96" rx="14" fill="#2a9d8f"/>
+    <rect x="430" y="710" width="96" height="96" rx="14" fill="#e76f51"/>
+    <rect x="430" y="604" width="96" height="96" rx="14" fill="#e9c46a"/>
+    <rect x="430" y="498" width="96" height="96" rx="14" fill="#2a9d8f"/>
+    <rect x="540" y="710" width="96" height="96" rx="14" fill="#4d8fd1"/>
+  </g>
+  <g fill="#ffffff" opacity="0.14">
+    <rect x="210" y="710" width="96" height="18" rx="9"/><rect x="210" y="604" width="96" height="18" rx="9"/>
+    <rect x="320" y="710" width="96" height="18" rx="9"/><rect x="430" y="710" width="96" height="18" rx="9"/>
+    <rect x="430" y="604" width="96" height="18" rx="9"/><rect x="430" y="498" width="96" height="18" rx="9"/>
+    <rect x="540" y="710" width="96" height="18" rx="9"/>
+  </g>
+  <g>
+    <rect x="930" y="710" width="96" height="96" rx="14" fill="#2a9d8f"/>
+    <rect x="930" y="604" width="96" height="96" rx="14" fill="#2a9d8f"/>
+    <rect x="1040" y="710" width="96" height="96" rx="14" fill="#e9c46a"/>
+    <rect x="1040" y="604" width="96" height="96" rx="14" fill="#e9c46a"/>
+    <rect x="1040" y="498" width="96" height="96" rx="14" fill="#e9c46a"/>
+    <rect x="1150" y="710" width="96" height="96" rx="14" fill="#e76f51"/>
+    <rect x="1260" y="710" width="96" height="96" rx="14" fill="#4d8fd1"/>
+    <rect x="1260" y="604" width="96" height="96" rx="14" fill="#4d8fd1"/>
+  </g>
+  <g fill="none" stroke="#f4ede2" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="10 10">
+    <rect x="930" y="392" width="96" height="96" rx="14"/>
+    <rect x="1150" y="604" width="96" height="96" rx="14"/>
+  </g>
+  <g fill="none" stroke="#f2b544" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M730 650 h120"/>
+    <path d="M820 616 l34 34 l-34 34"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="34" fill="#cbc2b4" opacity="0.75">
+    <text x="210" y="250">map(swap teal yellow)</text>
+    <text x="210" y="310">filter(not red)</text>
+    <text x="210" y="370">stack(blue)</text>
+  </g>
+  <g fill="#f2b544">
+    <circle cx="180" cy="238" r="6"/><circle cx="180" cy="298" r="6" opacity="0.5"/><circle cx="180" cy="358" r="6" opacity="0.3"/>
+  </g>
+</svg>

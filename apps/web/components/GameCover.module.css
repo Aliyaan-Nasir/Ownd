@@ -1,0 +1,24 @@
+/* A shared component: in the ui layer, so a page's own class always wins (see app/globals.css). */
+@layer base, ui;
+
+@layer ui {
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: var(--sunken);
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+  }
+
+  .placeholder span {
+    font-size: 72px;
+    color: var(--text-1);
+    opacity: 0.55;
+  }
+}
