@@ -1,0 +1,17 @@
+[Unit]
+Description=Ownd fnn node %i (Fiber v0.10.1; names ending in -main are CKB mainnet)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/var/nodes/%i
+EnvironmentFile=/etc/ownd/fnn.env
+ExecStart=/opt/ownd/var/bin/fnn -c /opt/ownd/var/nodes/%i/config.yml -d /opt/ownd/var/nodes/%i
+# Never restart a node with payments in flight: restarts are manual (see CLAUDE.md).
+Restart=no
+TimeoutStopSec=60
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
