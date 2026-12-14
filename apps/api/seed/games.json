@@ -1,0 +1,56 @@
+{
+  "developers": [
+    {
+      "key": "pilot-1",
+      "name": "Ownd pilot (David Peter's game)",
+      "ckbAddress": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqfq3em0v9lazlykudxvdzs6vjddpt67veg6cxdve",
+      "payoutMode": "pilot_account",
+      "nodeRpcUrl": "http://127.0.0.1:43021"
+    },
+    {
+      "key": "pilot-2",
+      "name": "Ownd pilot (Magnus Wolffelt's game)",
+      "ckbAddress": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqwd9yhz2pncmkn3kkqu3v95z39s5pnvyngd72exf",
+      "payoutMode": "pilot_account",
+      "nodeRpcUrl": "http://127.0.0.1:43031"
+    }
+  ],
+  "games": [
+    {
+      "developer": "pilot-2",
+      "slug": "elevator-saga",
+      "title": "Elevator Saga",
+      "blurb": "The elevator programming game: write JavaScript to move people up and down a building as efficiently as you can. 18 challenges.",
+      "authorCredit": "Magnus Wolffelt",
+      "licenceSpdx": "MIT",
+      "sourceUrl": "https://github.com/magwo/elevatorsaga",
+      "permission": "granted",
+      "permissionStatement": "Listed with the permission of its author, Magnus Wolffelt, under its MIT licence, with credit.",
+      "coverUrl": "/covers/elevator-saga.png",
+      "priceCents": 300,
+      "medianMinutes": 147,
+      "freeMinutes": 10,
+      "idleTimeoutS": 120,
+      "viewport": { "width": 1240, "height": 500 },
+      "status": "live"
+    },
+    {
+      "developer": "pilot-1",
+      "slug": "cube-composer",
+      "title": "Cube Composer",
+      "blurb": "A puzzle game inspired by functional programming: compose functions to transform stacks of cubes into the target pattern. 25 levels.",
+      "authorCredit": "David Peter",
+      "licenceSpdx": "MIT",
+      "sourceUrl": "https://github.com/sharkdp/cube-composer",
+      "permission": "granted",
+      "permissionStatement": "Listed with the permission of its author, David Peter, under its MIT licence, with credit.",
+      "coverUrl": "/covers/cube-composer.png",
+      "priceCents": 100,
+      "medianMinutes": 60,
+      "freeMinutes": 10,
+      "idleTimeoutS": 60,
+      "viewport": { "width": 820, "height": 816 },
+      "status": "live"
+    }
+  ]
+}
