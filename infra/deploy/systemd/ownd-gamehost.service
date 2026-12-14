@@ -1,0 +1,14 @@
+[Unit]
+Description=Ownd game host
+After=network-online.target
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/apps/gamehost
+EnvironmentFile=/opt/ownd/apps/gamehost/.env
+ExecStart=/usr/bin/node --no-deprecation --import tsx src/main.ts
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

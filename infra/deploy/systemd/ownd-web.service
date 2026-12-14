@@ -1,0 +1,14 @@
+[Unit]
+Description=Ownd web app
+After=network-online.target
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/apps/web
+EnvironmentFile=/opt/ownd/apps/web/.env.production
+ExecStart=/usr/bin/env pnpm exec next start -p 43000 -H 127.0.0.1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

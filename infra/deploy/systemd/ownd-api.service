@@ -1,0 +1,14 @@
+[Unit]
+Description=Ownd API
+After=network-online.target
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/apps/api
+EnvironmentFile=/opt/ownd/apps/api/.env
+ExecStart=/usr/bin/node --no-deprecation --import tsx src/main.ts
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
