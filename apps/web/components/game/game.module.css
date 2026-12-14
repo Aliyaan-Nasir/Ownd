@@ -1,0 +1,426 @@
+.page {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -6px;
+  padding: 6px 10px 6px 4px;
+  border-radius: var(--r-pill);
+  color: var(--text-3);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text-1);
+  background: var(--hover);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(36px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--text-1);
+}
+
+.credit {
+  color: var(--text-2);
+  font-size: var(--t-md);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+
+.ownedBadge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sourceLink:hover {
+  color: var(--text-1);
+  border-color: var(--hairline-bright);
+}
+
+/* Cover, facts and about on the left; progress and the offer on the right, held in view while scrolling. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-areas:
+    "cover side"
+    "facts side"
+    "about side";
+  grid-template-rows: auto auto 1fr;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+.coverWrap {
+  grid-area: cover;
+  overflow: hidden;
+}
+
+.coverWrap > * {
+  border-radius: calc(var(--r-surface) - 1px);
+}
+
+.coverSkeleton {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-lg);
+}
+
+.side {
+  grid-area: side;
+  position: sticky;
+  top: calc(var(--bar-h) + var(--s-6));
+  display: grid;
+  gap: var(--s-4);
+}
+
+.facts {
+  grid-area: facts;
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+/* ---------- the way to owning it ---------- */
+.path {
+  padding: var(--s-4) var(--s-5) var(--s-3);
+}
+
+.pathTrack {
+  position: relative;
+  display: flex;
+  height: 10px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.pathFree {
+  flex: none;
+  height: 100%;
+  background: repeating-linear-gradient(135deg, var(--accent-line) 0 2px, var(--accent-soft) 2px 5px);
+  border-right: 2px solid var(--surface);
+}
+
+.pathPaid {
+  flex: 1;
+  height: 100%;
+  background: var(--sunken);
+}
+
+.pathReached {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  transition: width var(--dur-2) var(--ease-out);
+}
+
+.pathLabels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--s-4);
+  margin-top: var(--s-2);
+  color: var(--text-3);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pathFreeLabel {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.facts dl {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Four figures in a narrow column: one line each, a step smaller than a page's headline figures. */
+.facts dl > div {
+  padding-inline: var(--s-5);
+}
+
+.facts dt + dd {
+  font-size: var(--t-xl);
+  white-space: nowrap;
+}
+
+.about {
+  grid-area: about;
+}
+
+.blurb {
+  max-width: 66ch;
+  font-size: var(--t-md);
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+/* ---------- progress ---------- */
+.progressPanel {
+  --surface-fill: color-mix(in srgb, var(--accent-soft) 70%, var(--surface));
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.ringPct {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+
+.progressText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.progressText strong {
+  color: var(--text-1);
+  font-size: var(--t-base);
+}
+
+.licenceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.licenceLink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- offer ---------- */
+.offerPanel {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.offer {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  color: var(--text-2);
+  font-size: var(--t-base);
+  line-height: 1.55;
+}
+
+.ownsAfter {
+  color: var(--text-3);
+  font-size: var(--t-sm);
+}
+
+.adult {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  border: 1px solid var(--hairline);
+  font-size: var(--t-sm);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.adult input {
+  margin: 2px 0 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.reviewNote {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--warn-soft);
+  border: 1px solid var(--hairline);
+  color: var(--warn);
+  font-size: var(--t-sm);
+}
+
+.fine {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  color: var(--text-3);
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.restoreLink {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* ---------- missing game: the site's not-found panel, inside the app ---------- */
+.lost {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(420px, calc(100svh - 260px), 640px);
+  padding: var(--s-16) var(--s-6);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--highlight), var(--shadow-soft);
+  text-align: center;
+}
+
+/* A warm haze: white light from the top left, pale gold toward the bottom right. */
+.lost::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(44px);
+  opacity: 0.75;
+  background:
+    radial-gradient(60% 70% at 88% 104%, color-mix(in srgb, var(--accent) 42%, transparent) 0%, transparent 70%),
+    radial-gradient(44% 58% at 104% 40%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 72%),
+    radial-gradient(46% 56% at 60% 78%, var(--accent-soft) 0%, transparent 70%),
+    radial-gradient(52% 62% at 16% 18%, var(--surface) 0%, transparent 70%),
+    linear-gradient(135deg, var(--surface) 0%, var(--sunken) 58%, var(--accent-soft) 100%);
+}
+
+.lostCopy {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  max-width: 460px;
+}
+
+.lostIndex {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.lostTitle {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 440;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.lostLead {
+  font-size: var(--t-md);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.lostActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+/* Two by two while the sidebar and the offer squeeze the column (and on phones). */
+@media (max-width: 1260px) and (min-width: 1024px), (max-width: 600px) {
+  .facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "cover"
+      "side"
+      "facts"
+      "about";
+    grid-template-rows: none;
+  }
+  .side {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .lost {
+    border-radius: var(--r-lg);
+    padding: var(--s-12) var(--s-5);
+  }
+}
