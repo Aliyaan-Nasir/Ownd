@@ -1,0 +1,112 @@
+/* Ownd design tokens: one light theme of warm white and gold. Near-black text; gold marks what you own and what to press. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces: warm white paper, white cards, a sunken tint for wells and hover. */
+  --bg: #fbfaf6;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunken: #f5f2ea;
+  --sunken-2: #ece7db;
+
+  --hairline: rgba(22, 20, 15, 0.09);
+  --hairline-strong: rgba(22, 20, 15, 0.16);
+  --hairline-bright: rgba(22, 20, 15, 0.3);
+
+  /* Text: every one passes WCAG AA (4.5:1) on --bg, --surface, --sunken and --accent-soft. */
+  --text-1: #16140f;
+  --text-2: #47433a;
+  --text-3: #6a6458;
+
+  /* Gold. --accent is a fill (buttons, the owned ring's track glow, badges) with --accent-ink on it (7.2:1);
+     --accent-deep is for strokes and icons that carry meaning (3.2:1 on white); --accent-text is gold you can read (6.2:1). */
+  --accent: #c99a45;
+  --accent-strong: #b98a36;
+  --accent-deep: #b8862f;
+  --accent-text: #80591a;
+  --accent-ink: #16140f;
+  --accent-soft: #f8f0e0;
+  --accent-line: rgba(184, 134, 47, 0.45);
+
+  --ok: #256a3d;
+  --ok-soft: #e9f2eb;
+  --warn: #7f5309;
+  --warn-soft: #fbf1df;
+  --danger: #a8380d;
+  --danger-soft: #fbece6;
+
+  --scrim: rgba(22, 20, 15, 0.42);
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --t-2xs: 11px;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-base: 15px;
+  --t-md: 17px;
+  --t-lg: 20px;
+  --t-xl: 26px;
+  --t-2xl: 34px;
+  --t-3xl: 46px;
+  --t-4xl: 62px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(22, 20, 15, 0.04), 0 12px 32px -16px rgba(22, 20, 15, 0.12);
+  --shadow-pop: 0 2px 6px rgba(22, 20, 15, 0.05), 0 28px 70px -24px rgba(22, 20, 15, 0.28);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 200ms;
+  --dur-slow: 600ms;
+
+  /* The surface system (the app's cards, bars and dialogs): a gradient hairline edge that starts gold at the top left
+     and fades into the plain line, an inner top highlight, and long soft layered shadows. */
+  --edge-from: rgba(201, 154, 69, 0.55);
+  --edge-to: rgba(22, 20, 15, 0.1);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 1px 1px rgba(22, 20, 15, 0.03), 0 12px 32px -12px rgba(22, 20, 15, 0.1), 0 40px 80px -40px rgba(22, 20, 15, 0.12);
+  --shadow-lift: 0 2px 2px rgba(22, 20, 15, 0.04), 0 24px 48px -16px rgba(22, 20, 15, 0.16), 0 64px 120px -48px rgba(22, 20, 15, 0.2);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glow: rgba(201, 154, 69, 0.2);
+  --grain-opacity: 0.045;
+  --headline-to: #5a554b;
+  --hover: rgba(22, 20, 15, 0.05);
+  --press: rgba(22, 20, 15, 0.09);
+  --r-surface: 16px;
+  --r-control: 10px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-2: 460ms;
+  --rail-w: 64px;
+
+  --page-max: 1200px;
+  --page-pad: clamp(16px, 4vw, 40px);
+  --bar-h: 60px;
+  --sidebar-w: 240px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+    --dur-slow: 0ms;
+    --dur-2: 0ms;
+  }
+}
