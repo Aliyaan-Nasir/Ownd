@@ -1,0 +1,16 @@
+# Never upload secrets, private notes, local node data or build output.
+keys/
+internal/
+var/
+BRIEF.md
+CLAUDE.local.md
+.env*
+.claude/
+**/node_modules/
+apps/web/.next/
+apps/web/.next-*/
+apps/web/test-results/
+**/test-results/
+ops/
+games/
+infra/
