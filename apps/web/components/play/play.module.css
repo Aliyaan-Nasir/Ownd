@@ -1,0 +1,1351 @@
+.screen {
+  /* The game stage stays dark whatever the theme: games are dark, and a near-black letterbox frames them. */
+  --stage: #0e0d0b;
+  --stage-scrim-in: rgba(14, 13, 11, 0.28);
+  --stage-scrim-out: rgba(14, 13, 11, 0.66);
+  --stage-loading: rgba(255, 255, 255, 0.06);
+  --stage-loading-hi: rgba(255, 255, 255, 0.11);
+  --btn-radius: var(--r-control);
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--bg);
+  /* clip, not hidden: a hidden overflow can still be scrolled by focus or scrollIntoView, which slid the
+     whole play screen sideways into the off-canvas receipt drawer's space. */
+  overflow: clip;
+}
+
+/* ---------- bar ---------- */
+.bar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: var(--bar-h);
+  padding: 0 var(--s-4) 0 var(--s-3);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(150%) blur(12px);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+.home {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  flex: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.home:hover {
+  background: var(--sunken);
+  color: var(--text-1);
+}
+
+.gameTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-md);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  flex: none;
+}
+
+.sep {
+  width: 1px;
+  height: 28px;
+  background: var(--hairline-strong);
+  flex: none;
+}
+
+.owned {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: none;
+}
+
+.pct {
+  display: grid;
+  line-height: 1.05;
+}
+
+.pctNum {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.pctLabel {
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+.statusText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--text-3);
+}
+
+.dotLive {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.dotReady {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+}
+
+.dotWarn {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dotLive {
+    animation: pulse 2.4s var(--ease) infinite;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.barTestnet {
+  margin-right: var(--s-2);
+}
+
+.actions .barIcon {
+  --h: 34px;
+}
+
+.count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--t-2xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-grid;
+  place-items: center;
+}
+
+/* ---------- stage ---------- */
+.stage {
+  position: relative;
+  min-height: 0;
+  background: var(--stage);
+  /* A scaled game frame overhangs by under a pixel (whole-pixel layout, lib/play/fit.ts). */
+  overflow: clip;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--stage);
+  transition: filter 240ms var(--ease);
+}
+
+/* A game with a design viewport, laid out at least that size and scaled down to cover the stage
+   (lib/play/fit.ts). Width, height, transform and --fit-scale come inline. */
+.frameScaled {
+  right: auto;
+  bottom: auto;
+  transform-origin: 0 0;
+}
+
+.frameBlur {
+  /* The blur is drawn before the frame's scale, so divide it back out to look the same at every size. */
+  filter: blur(calc(14px / var(--fit-scale, 1))) saturate(0.75) brightness(0.55);
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  padding: var(--s-5);
+  overflow-y: auto;
+  background: radial-gradient(80% 70% at 50% 45%, var(--stage-scrim-in), var(--stage-scrim-out));
+  animation: fadeIn var(--dur) var(--ease);
+}
+
+/* Centred while it fits; when a card is taller than a short landscape stage it starts at the top and
+   scrolls, instead of being centred past the top edge where it could not be reached. */
+.layer > * {
+  margin: auto;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* While the game loads: a quiet placeholder on the dark stage. */
+.stageLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.stage .stageSkeleton {
+  background: linear-gradient(90deg, var(--stage-loading), var(--stage-loading-hi), var(--stage-loading));
+  background-size: 200% 100%;
+}
+
+/* ---------- overlay card ---------- */
+.card {
+  width: min(460px, 100%);
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-8);
+  border-radius: var(--r-xl);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(160deg, var(--edge-from), var(--edge-to) 38%, var(--edge-to) 70%, rgba(201, 154, 69, 0.22)) border-box;
+  box-shadow: var(--highlight), var(--shadow-lift);
+  text-align: center;
+  justify-items: center;
+  animation: rise 260ms var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.cardIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sunken);
+  color: var(--text-2);
+}
+
+.cardIconWarn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.cardIconAccent {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.cardBody {
+  color: var(--text-2);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  text-wrap: pretty;
+  max-width: 40ch;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: var(--t-xs);
+}
+
+.cardLink {
+  align-self: center;
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-2);
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.steps {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  color: var(--text-3);
+  font-size: var(--t-sm);
+}
+
+.stepItem[data-state="active"] {
+  background: var(--sunken);
+  color: var(--text-1);
+}
+
+.stepItem[data-state="done"] {
+  color: var(--text-2);
+}
+
+.stepMark {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1.5px solid var(--hairline-bright);
+}
+
+.stepItem[data-state="done"] .stepMark {
+  border-color: transparent;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.stepItem[data-state="active"] .stepMark {
+  border-color: var(--accent-line);
+  color: var(--accent-text);
+}
+
+/* ---------- consent prompt ---------- */
+.prompt {
+  width: min(520px, 100%);
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-8);
+  border-radius: var(--r-xl);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(160deg, var(--edge-from), var(--edge-to) 38%, var(--edge-to) 70%, rgba(201, 154, 69, 0.22)) border-box;
+  box-shadow: var(--highlight), var(--shadow-lift);
+  animation: rise 280ms var(--ease);
+}
+
+.promptHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.promptTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-2xl);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.promptLead {
+  margin-top: var(--s-2);
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+.ringPct {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ringUnit {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.term {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--s-4) var(--s-5);
+}
+
+.term + .term {
+  border-left: 1px solid var(--hairline);
+}
+
+.termLabel {
+  font-size: var(--t-xs);
+  color: var(--text-3);
+}
+
+.termValue {
+  font-size: var(--t-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.termNote {
+  font-size: var(--t-xs);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.budgetHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+.budgetLabel {
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.budgetNote {
+  font-size: var(--t-xs);
+  color: var(--text-3);
+}
+
+/* The presets on one track; the chosen one is the raised white pill (see ui.segment). */
+.presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--hairline);
+  border-radius: calc(var(--r-control) + 2px);
+  background: var(--sunken);
+}
+
+.promptActions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-3);
+}
+
+.fine {
+  color: var(--text-3);
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--t-sm);
+  text-align: center;
+}
+
+/* ---------- drawer ---------- */
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: min(420px, 100%);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border-left: 1px solid var(--hairline);
+  box-shadow: var(--highlight), var(--shadow-lift);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 260ms var(--ease),
+    visibility 0s linear 260ms;
+}
+
+.drawerOpen {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 260ms var(--ease),
+    visibility 0s;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-4) var(--s-4) var(--s-3) var(--s-5);
+}
+
+.drawerTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 560;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-4);
+  align-items: center;
+  margin: 0 var(--s-5) var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-surface);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--raised), var(--raised)) padding-box,
+    linear-gradient(160deg, var(--edge-from), var(--edge-to) 38%, var(--edge-to) 70%, rgba(201, 154, 69, 0.22)) border-box;
+  box-shadow: var(--highlight), var(--shadow-soft);
+}
+
+.summaryRows {
+  display: grid;
+  gap: 4px;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryRows strong {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.cap {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* The receipts as a small ledger: minute, payment hash and status, amount. */
+.ledger {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  margin: 0 var(--s-5);
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.ledgerHead,
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: var(--s-3);
+}
+
+.ledgerHead {
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--t-2xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ledgerHead span:last-child {
+  text-align: right;
+}
+
+.rows {
+  overflow-y: auto;
+  padding: 0 0 var(--s-4);
+  margin: 0;
+  list-style: none;
+}
+
+.row {
+  align-items: start;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--hairline);
+  animation: fadeIn 300ms var(--ease);
+}
+
+.rowMinute {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 500;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+
+.rowMain {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--t-xs);
+}
+
+.rowNoHash {
+  font-size: var(--t-xs);
+  color: var(--text-3);
+  line-height: 26px;
+}
+
+.rowAmount {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.rowAmount small {
+  color: var(--text-3);
+  font-weight: 500;
+  font-size: var(--t-xs);
+  line-height: 1.3;
+}
+
+.rowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: var(--t-xs);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.arrived {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ok);
+}
+
+.waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+}
+
+.rowLive {
+  margin: 0 calc(-1 * var(--s-2));
+  padding-left: var(--s-2);
+  padding-right: var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  border-bottom-color: transparent;
+}
+
+.empty {
+  margin: var(--s-6) var(--s-5);
+  padding: var(--s-8) var(--s-5);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-lg);
+  text-align: center;
+  color: var(--text-3);
+  font-size: var(--t-sm);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.drawerFoot {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--t-xs);
+  color: var(--text-3);
+}
+
+.drawerFootRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* ---------- notices ---------- */
+.notices {
+  position: absolute;
+  top: var(--s-4);
+  left: 50%;
+  z-index: 25;
+  transform: translateX(-50%);
+  width: min(480px, calc(100% - 32px));
+  display: grid;
+  gap: var(--s-2);
+  pointer-events: none;
+}
+
+.notice {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(160deg, var(--edge-from), var(--edge-to) 38%, var(--edge-to) 70%, rgba(201, 154, 69, 0.22)) border-box;
+  box-shadow: var(--highlight), var(--shadow-lift);
+  animation: rise 240ms var(--ease);
+}
+
+.noticeWarn {
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+}
+
+.notice .noticeClose {
+  --h: 28px;
+}
+
+.noticeIcon {
+  margin-top: 1px;
+  color: var(--accent-text);
+}
+
+.noticeWarn .notice .noticeClose {
+  --h: 28px;
+}
+
+.noticeIcon {
+  color: var(--danger);
+}
+
+.noticeTitle {
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+
+.noticeBody {
+  margin-top: 2px;
+  font-size: var(--t-xs);
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ---------- rotate hint ---------- */
+.rotateHint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 12;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--highlight), var(--shadow-lift);
+  color: var(--text-1);
+  font-size: var(--t-sm);
+  animation: rise 240ms var(--ease);
+}
+
+.rotateIcon {
+  display: grid;
+  color: var(--accent-text);
+  flex: none;
+}
+
+.rotateText {
+  line-height: 1.3;
+}
+
+.rotateHint .rotateClose {
+  --h: 30px;
+  flex: none;
+  border-radius: var(--r-pill);
+}
+
+/* ---------- celebration ---------- */
+.celebrate:focus,
+.prompt:focus {
+  outline: none;
+}
+
+.celebrate {
+  position: relative;
+  width: min(500px, 100%);
+  display: grid;
+  gap: var(--s-5);
+  justify-items: center;
+  text-align: center;
+  padding: var(--s-10) var(--s-8) var(--s-8);
+  border-radius: var(--r-xl);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--accent-soft), var(--surface) 58%) padding-box,
+    linear-gradient(160deg, var(--accent), var(--accent-line) 40%, var(--edge-to) 75%, var(--accent-line)) border-box;
+  box-shadow: var(--highlight), var(--shadow-lift), 0 0 90px -20px var(--accent-line);
+  animation: rise 320ms var(--ease);
+}
+
+.burst {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .burst i {
+    animation: burst 1100ms var(--ease) forwards;
+    animation-delay: 150ms;
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-140px) scale(0.4);
+  }
+}
+
+.celebrateTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-3xl);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.mint {
+  width: 100%;
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--sunken);
+  border: 1px solid var(--hairline);
+  text-align: left;
+}
+
+.mintNote {
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+.mintOwned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.steps.mintSteps {
+  margin-top: 0;
+}
+
+/* The licence mint, docked over the game while it finishes after the celebration is closed. */
+.mintDock {
+  position: absolute;
+  left: var(--s-4);
+  bottom: var(--s-4);
+  z-index: 15;
+  width: min(340px, calc(100% - 2 * var(--s-4)));
+}
+
+.mintDock .mint {
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.mintRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--t-sm);
+}
+
+.mintLabel {
+  color: var(--text-3);
+}
+
+.explorer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-text);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.explorer:hover {
+  text-decoration: underline;
+}
+
+/* ---------- session receipt ---------- */
+.receiptPage {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: var(--s-10) var(--s-5) var(--s-16);
+  background: var(--bg);
+}
+
+.receiptCard {
+  width: min(620px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--s-6);
+}
+
+.receiptHead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-6);
+  align-items: center;
+  padding: var(--s-8);
+}
+
+.receiptEyebrow {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.receiptLine {
+  margin-top: var(--s-2);
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 520;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+}
+
+.fact {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-4) var(--s-5);
+}
+
+.fact + .fact {
+  border-left: 1px solid var(--hairline);
+}
+
+.factValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.questions {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-8);
+}
+
+.qTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 560;
+}
+
+.exitForm {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.q {
+  display: grid;
+  gap: var(--s-3);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.q legend {
+  padding: 0;
+  font-weight: 600;
+  margin-bottom: var(--s-3);
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+/* Each button takes its fifth of the row, so the gaps stay at every width. */
+.scale > button {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+.scaleEnds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-3);
+  font-size: var(--t-xs);
+}
+
+.fairRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.fairInput {
+  position: relative;
+  width: 140px;
+}
+
+.fairInput input {
+  padding-right: 62px;
+}
+
+.fairUnit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  font-size: var(--t-sm);
+  pointer-events: none;
+}
+
+.thanks {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.receiptActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  justify-content: center;
+}
+
+/* ---------- responsive ---------- */
+/* Scoped one level deeper than NetworkLabel's own class, so these win whatever order the stylesheets load in. */
+.status .barTestnetCompact {
+  display: none;
+  margin-left: auto;
+  flex: none;
+}
+
+@media (max-width: 1100px) {
+  .actions .barTestnet {
+    display: none;
+  }
+  .status .barTestnetCompact {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 860px) {
+  .gameTitle,
+  .titleSep {
+    display: none;
+  }
+  .actionLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    column-gap: var(--s-2);
+    row-gap: 4px;
+    padding: 8px var(--s-2);
+  }
+  .actions {
+    gap: 2px;
+  }
+  /* Four actions, the ring and the receipts count share one row down to 375 px. */
+  .actions > button {
+    padding: 0 var(--s-2);
+  }
+  .actions .barIcon {
+    width: 32px;
+  }
+  .cardTitle {
+    font-size: 22px;
+  }
+  .prompt .ringPct {
+    font-size: 26px;
+  }
+  .budgetHead {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .status {
+    order: 5;
+    flex-basis: 100%;
+    padding: 2px 4px 4px;
+  }
+  .statusText {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .sep {
+    display: none;
+  }
+  .actions {
+    margin-left: auto;
+  }
+  .card,
+  .prompt,
+  .celebrate {
+    padding: var(--s-6) var(--s-5);
+  }
+  .promptHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+  .promptTitle {
+    font-size: var(--t-xl);
+  }
+  .presets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .promptActions {
+    grid-template-columns: 1fr;
+  }
+  .receiptHead {
+    grid-template-columns: 1fr;
+    padding: var(--s-6) var(--s-5);
+    justify-items: start;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact:nth-child(3) {
+    border-left: 0;
+  }
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+  .questions {
+    padding: var(--s-6) var(--s-5);
+  }
+  .celebrateTitle {
+    font-size: var(--t-2xl);
+  }
+  .terms {
+    grid-template-columns: 1fr;
+  }
+  .term + .term {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+/* A landscape phone: height is what the game lacks, so the bar becomes one slim row
+   (LANDSCAPE_BAR_PX in lib/play/fit.ts) and the cards tighten up to fit a ~330 px stage. */
+@media (max-height: 500px) {
+  .bar {
+    height: 44px;
+    flex-wrap: nowrap;
+    gap: var(--s-3);
+    padding: 0 var(--s-3) 0 var(--s-2);
+  }
+  /* Small landscape phones (568-640 px wide) also match the narrow rules: keep the status in the row. */
+  .status {
+    order: 0;
+    flex-basis: auto;
+    padding: 0;
+  }
+  .statusText {
+    white-space: nowrap;
+  }
+  .home {
+    width: 32px;
+    height: 32px;
+  }
+  .gameTitle {
+    font-size: var(--t-base);
+  }
+  .sep {
+    height: 20px;
+  }
+  .owned {
+    gap: var(--s-2);
+  }
+  .pct {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .pctNum {
+    font-size: 17px;
+  }
+  .actionLabel {
+    display: none;
+  }
+  .actions .barIcon,
+  .actions > button {
+    --h: 32px;
+  }
+  .layer {
+    padding: var(--s-3);
+  }
+  .card,
+  .prompt,
+  .celebrate {
+    padding: var(--s-5) var(--s-6);
+    gap: var(--s-3);
+  }
+  .cardIcon {
+    width: 40px;
+    height: 40px;
+  }
+  .cardTitle {
+    font-size: 22px;
+  }
+  /* Too short for a fixed summary and foot around a scrolling ledger: the whole drawer scrolls instead. */
+  .drawer,
+  .ledger {
+    display: block;
+  }
+  .drawer {
+    overflow-y: auto;
+  }
+  .rows {
+    overflow: visible;
+  }
+}
