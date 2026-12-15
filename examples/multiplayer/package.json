@@ -1,0 +1,23 @@
+{
+  "name": "@ownd/example-multiplayer",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ownd/play-token": "workspace:*",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/ws": "8.18.2",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
