@@ -1,0 +1,27 @@
+{
+  "name": "@ownd/chain",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "record-fixture": "tsx test/record-fixture.ts"
+  },
+  "dependencies": {
+    "@ckb-ccc/core": "1.24.0",
+    "@ckb-ccc/spore": "1.6.17",
+    "@ownd/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
