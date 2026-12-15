@@ -1,0 +1,31 @@
+{
+  "name": "@ownd/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ownd-mcp": "./bin/ownd-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node --no-deprecation --import tsx src/main.ts",
+    "start:http": "node --no-deprecation --import tsx src/main.ts --http",
+    "test": "vitest run",
+    "test:live": "OWND_MCP_LIVE=1 vitest run test/live.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@ownd/chain": "workspace:*",
+    "@ownd/core": "workspace:*",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
