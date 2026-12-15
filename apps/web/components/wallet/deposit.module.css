@@ -1,0 +1,91 @@
+.panel {
+  display: grid;
+  gap: var(--s-4);
+  text-align: left;
+}
+
+.body {
+  color: var(--text-1);
+  line-height: 1.5;
+}
+
+.fine {
+  font-size: var(--t-sm);
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.error {
+  font-size: var(--t-sm);
+  color: var(--danger);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-sm);
+  color: var(--text-2);
+}
+
+.steps {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.steps li[data-state="todo"] {
+  color: var(--text-3);
+}
+
+.addressRow {
+  display: flex;
+  gap: var(--s-4);
+  align-items: center;
+}
+
+.qr {
+  flex: none;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  padding: 4px;
+}
+
+.addressCol {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.address {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.addressActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  color: var(--text-2);
+}
+
+@media (max-width: 480px) {
+  .addressRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
