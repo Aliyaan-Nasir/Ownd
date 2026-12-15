@@ -1,0 +1,46 @@
+/* NetworkSwitch's own styles, in the ui layer so the shell and header can place it (see app/globals.css). */
+@layer base, ui;
+
+@layer ui {
+  .netSwitch {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 2px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    font-size: var(--t-xs);
+    font-weight: 500;
+  }
+  .netOption {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: var(--r-pill);
+    color: var(--text-3);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.netOption:hover {
+    color: var(--text-1);
+    background: var(--sunken);
+  }
+  .netActive {
+    color: var(--text-1);
+    background: var(--sunken-2);
+  }
+  .netActive::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .netMain::before {
+    background: var(--accent);
+  }
+}
+
