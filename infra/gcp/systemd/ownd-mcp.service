@@ -1,0 +1,15 @@
+[Unit]
+Description=Ownd mcp
+After=network-online.target ownd-api.service
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/apps/mcp
+# Optional overrides (OWND_API_URL, OWND_SITE_URL, OWND_MCP_ALLOWED_HOSTS, CKB_RPC_URL); defaults suit this host.
+EnvironmentFile=-/etc/ownd/mcp.env
+ExecStart=/usr/local/bin/node --no-deprecation --import tsx src/main.ts --http
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
