@@ -1,0 +1,14 @@
+[Unit]
+Description=Ownd gamehost (CKB mainnet)
+After=network-online.target
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/apps/gamehost
+EnvironmentFile=/etc/ownd/gamehost-main.env
+ExecStart=/usr/local/bin/node --no-deprecation --import tsx src/main.ts
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

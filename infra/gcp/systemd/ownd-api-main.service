@@ -1,0 +1,15 @@
+[Unit]
+Description=Ownd api (CKB mainnet)
+After=network-online.target ownd-fnn@hub-main.service
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/apps/api
+# NETWORK=mainnet: the API refuses to start with test settings (see apps/api/src/config.ts).
+EnvironmentFile=/etc/ownd/api-main.env
+ExecStart=/usr/local/bin/node --no-deprecation --import tsx src/main.ts
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

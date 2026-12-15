@@ -1,0 +1,15 @@
+[Unit]
+Description=Ownd mcp (CKB mainnet)
+After=network-online.target ownd-api-main.service
+
+[Service]
+User=ownd
+WorkingDirectory=/opt/ownd/apps/mcp
+# OWND_NETWORK=mainnet, OWND_USD_PER_CKB, OWND_USD_RATE_DATE, OWND_API_URL, OWND_SITE_URL, OWND_MCP_PORT.
+EnvironmentFile=/etc/ownd/mcp-main.env
+ExecStart=/usr/local/bin/node --no-deprecation --import tsx src/main.ts --http
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
