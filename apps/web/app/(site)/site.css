@@ -1,0 +1,956 @@
+/*
+ * The landing's stylesheet (/, /about and the not-found page), loaded only by app/(site)/layout.tsx.
+ * Tailwind's theme and utilities, without its preflight, in named layers after the app's own: base resets, the shared ui
+ * layer, then this file's components (site), then Tailwind. Utilities therefore beat every component class, and nothing
+ * here reaches the app's pages. Every token and reset is scoped to .ow-site (the group's wrapper), never :root or body.
+ */
+@layer base, ui, site, theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@source "../../components/landing";
+@source "../../components/site";
+
+@theme inline {
+  --color-ink: var(--ow-ink);
+  --color-on-ink: var(--ow-on-ink);
+  --color-foreground: var(--ow-fg);
+  --color-soft: var(--ow-soft);
+  --color-mute: var(--ow-mute);
+  --color-faint: var(--ow-faint);
+  --color-line: var(--ow-line);
+  --color-line-strong: var(--ow-line-strong);
+  --color-panel: var(--ow-panel);
+  --color-surface: var(--ow-surface);
+  --color-surface-2: var(--ow-surface-2);
+  --color-background: var(--ow-bg);
+  --color-gold: var(--ow-gold);
+  --color-gold-deep: var(--ow-gold-deep);
+  --color-gold-fill: var(--ow-gold-fill);
+  --color-gold-soft: var(--ow-gold-soft);
+  --font-code: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ---------- Tokens: Ownd's white and gold, named for the landing ---------- */
+.ow-site,
+.ow-light {
+  --ow-ink: var(--text-1);
+  --ow-on-ink: #ffffff;
+  --ow-ink-dim: #34302a;
+  --ow-fg: var(--text-1);
+  --ow-soft: var(--text-2);
+  --ow-mute: var(--text-3);
+  --ow-faint: var(--text-3);
+  --ow-line: #ebe7df;
+  --ow-line-strong: #d6d0c4;
+  --ow-panel: var(--surface);
+  --ow-surface: var(--sunken);
+  --ow-surface-2: var(--sunken-2);
+  --ow-bg: var(--surface);
+  --ow-gold: var(--accent-text);
+  --ow-gold-deep: var(--accent-deep);
+  --ow-gold-fill: var(--accent);
+  --ow-gold-soft: var(--accent-soft);
+  --ow-rim: rgba(255, 255, 255, 0.55);
+  --ow-rim-line: rgba(255, 255, 255, 0.85);
+  /* the flowing field: warm paper with one gold wash low on the right */
+  --ow-f-a: #f8f5ee;
+  --ow-f-b: #efe9dc;
+  --ow-f-c: #e6ddca;
+  --ow-f-hi: #fffdf9;
+  --ow-f-mid: #e2d9c6;
+  --ow-f-deep: #cbbd9f;
+  --ow-f-t1: #e2c78c;
+  --ow-f-t2: #f0e3c4;
+  --ow-warm-1: #ddd3bf;
+  --ow-warm-2: #eee8db;
+  --ow-warm-base: #f5f1e8;
+  --ow-warm-deep: #e0cb9c;
+  --ow-shadow-card: var(--shadow-card);
+  --ow-shadow-lit: inset 0 1px 0 color-mix(in srgb, #ffffff 70%, transparent), 0 1px 2px rgba(22, 20, 15, 0.04), 0 18px 40px -28px rgba(22, 20, 15, 0.22);
+  /* code colours: no hue but gold, so weight and style tell the parts apart */
+  --ow-code-kw: #80591a;
+  --ow-code-str: #5c564b;
+  --ow-code-num: #2b2720;
+  --ow-code-com: #6a6458;
+  --ow-code-fn: #16140f;
+  --ow-code-prop: #4d483f;
+  --ow-code-punc: #6a6458;
+  --ow-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* An ink panel inside the light page (the developers section, the footer). Ownd's own tokens are re-scoped too, so the
+   network switch and the logo turn light on it. */
+.ow-ink-scope {
+  --ow-ink: #f6f3ec;
+  --ow-on-ink: #16140f;
+  --ow-ink-dim: #e2dccf;
+  --ow-fg: #f6f3ec;
+  --ow-soft: #d7d1c4;
+  --ow-mute: #aaa396;
+  --ow-faint: #9a9385;
+  --ow-line: #2b2820;
+  --ow-line-strong: #3d392f;
+  --ow-panel: #1b1914;
+  --ow-surface: #211e18;
+  --ow-surface-2: #29261e;
+  --ow-bg: #121008;
+  --ow-gold: #ddb872;
+  --ow-gold-deep: #c99a45;
+  --ow-rim: rgba(255, 255, 255, 0.05);
+  --ow-rim-line: rgba(255, 255, 255, 0.1);
+  --ow-shadow-lit: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 0 rgba(0, 0, 0, 0.4), 0 24px 48px -30px rgba(0, 0, 0, 0.9);
+  --ow-code-kw: #ddb872;
+  --ow-code-str: #b9b2a4;
+  --ow-code-num: #ece7dc;
+  --ow-code-com: #958e80;
+  --ow-code-fn: #f6f3ec;
+  --ow-code-prop: #cfc9bc;
+  --ow-code-punc: #958e80;
+  --text-1: #f6f3ec;
+  --text-2: #d7d1c4;
+  --text-3: #aaa396;
+  --surface: #1b1914;
+  --sunken: #211e18;
+  --sunken-2: #2f2b22;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --ok-soft: rgba(110, 190, 135, 0.18);
+  color-scheme: dark;
+}
+
+/* ---------- Resets the landing's markup expects (Tailwind's preflight, scoped to the wrapper) ---------- */
+@layer base {
+  .ow-site {
+    font-family: var(--font-geist), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ow-fg);
+    background: var(--ow-panel);
+    -webkit-font-smoothing: antialiased;
+  }
+  .ow-site *,
+  .ow-site ::before,
+  .ow-site ::after {
+    border: 0 solid;
+  }
+  .ow-site :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
+  .ow-site :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, dl, dd, pre, ol, ul) {
+    margin: 0;
+  }
+  .ow-site :is(ol, ul, menu) {
+    list-style: none;
+    padding: 0;
+  }
+  .ow-site a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  .ow-site button {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+  }
+  .ow-site :is(canvas, video) {
+    display: block;
+  }
+  .ow-site pre,
+  .ow-site code {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+  }
+  .ow-site ::selection {
+    background: var(--ow-gold-soft);
+    color: var(--text-1);
+  }
+  .ow-site :focus-visible {
+    outline: 2px solid var(--ow-gold);
+    outline-offset: 3px;
+  }
+  .ow-site main:focus {
+    outline: none;
+  }
+}
+
+@layer site {
+  /* ---------- Type ---------- */
+  .ow-display-xl {
+    font-weight: 300;
+    font-size: clamp(42px, 5.2vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+  .ow-display-l {
+    font-weight: 300;
+    font-size: clamp(32px, 3.4vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  .ow-label {
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ow-mute);
+  }
+
+  /* ---------- Buttons: pills ---------- */
+  .ow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.18s var(--ow-ease-out);
+  }
+  .ow-btn:active {
+    transform: scale(0.98);
+  }
+  .ow-btn-sm {
+    height: 2.25rem;
+    padding: 0 1rem;
+    font-size: 13px;
+  }
+  .ow-btn-lg {
+    height: 3rem;
+    padding: 0 1.5rem;
+    font-size: 15px;
+  }
+  .ow-btn-block {
+    width: 100%;
+  }
+  .ow-btn-ink {
+    background: var(--ow-ink);
+    color: var(--ow-on-ink);
+  }
+  .ow-btn-ink:hover {
+    background: var(--ow-ink-dim);
+  }
+  .ow-btn-ghost {
+    background: color-mix(in srgb, var(--ow-panel) 70%, transparent);
+    color: var(--ow-fg);
+    border-color: var(--ow-line-strong);
+  }
+  .ow-btn-ghost:hover {
+    border-color: var(--ow-fg);
+    background: var(--ow-panel);
+  }
+  .ow-btn-quiet {
+    background: transparent;
+    color: var(--ow-fg);
+  }
+  .ow-btn-quiet:hover {
+    background: var(--ow-surface);
+  }
+
+  /* Text links that lead on ("Open the library ->"): ink, medium weight; the arrow nudges right on hover. */
+  .ow-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    color: var(--ow-fg);
+  }
+  .ow-next > [aria-hidden],
+  .ow-next > svg {
+    transition: transform 0.2s var(--ow-ease-out);
+  }
+  .ow-next:hover > [aria-hidden],
+  .ow-next:hover > svg {
+    transform: translateX(3px);
+  }
+
+  /* Phones: small links get an invisible 40px touch area without changing the layout. */
+  @media (max-width: 639px) {
+    .ow-touch,
+    .ow-next,
+    .ow-btn-sm {
+      position: relative;
+    }
+    .ow-touch::after,
+    .ow-next::after,
+    .ow-btn-sm::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 40px;
+      min-width: 40px;
+      transform: translateY(-50%);
+    }
+  }
+
+  /* ---------- Panels and cards ---------- */
+  .ow-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    isolation: isolate;
+  }
+  /* Frosted border for cards over a field: 8px padding plus a 12px inner radius gives a 20px outer radius. */
+  .ow-rim {
+    background: var(--ow-rim);
+    border: 1px solid var(--ow-rim-line);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  /* Warm gradient background for panels (placed inside an .ow-panel); WarmField draws over it when WebGL works. */
+  .ow-warm {
+    position: absolute;
+    inset: -12%;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(48px);
+    background:
+      radial-gradient(62% 72% at 86% 104%, var(--ow-f-t1) 0%, transparent 70%),
+      radial-gradient(48% 62% at 102% 42%, var(--ow-f-t2) 0%, transparent 72%),
+      radial-gradient(60% 40% at 40% 112%, var(--ow-f-t2) 0%, transparent 72%),
+      radial-gradient(46% 58% at 58% 78%, var(--ow-f-mid) 0%, transparent 70%),
+      radial-gradient(52% 62% at 18% 22%, var(--ow-f-hi) 0%, transparent 70%),
+      radial-gradient(38% 44% at 66% 26%, var(--ow-f-hi) 0%, transparent 70%),
+      linear-gradient(135deg, var(--ow-f-a) 0%, var(--ow-f-b) 55%, var(--ow-f-c) 100%);
+  }
+  .ow-warm-soft {
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(36px);
+    background:
+      radial-gradient(42% 46% at 92% 96%, color-mix(in srgb, var(--ow-warm-1) 80%, transparent) 0%, transparent 70%),
+      radial-gradient(36% 40% at 100% 40%, color-mix(in srgb, var(--ow-warm-2) 75%, transparent) 0%, transparent 70%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ow-warm.ow-sway {
+      animation: ow-sway 22s ease-in-out infinite alternate;
+    }
+  }
+
+  /* data-calm (set by SiteFrame on slow devices): skip backdrop blur and the swaying gradient. */
+  .ow-site[data-calm] .ow-rim {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--ow-panel) 92%, transparent);
+  }
+  .ow-site[data-calm] .ow-warm.ow-sway {
+    animation: none;
+  }
+
+  /* A row of small dots: minutes, counted without numbers. */
+  .ow-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+  }
+  .ow-dots > i {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.85;
+  }
+
+  /* Loading placeholders shimmer from right to left. */
+  .ow-shimmer {
+    border-radius: 10px;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--ow-panel) 70%, transparent) 50%, transparent 70%) var(--ow-surface-2);
+    background-size: 220% 100%;
+    animation: ow-shimmer-move 1.3s linear infinite;
+  }
+
+  /* The live-figures dot pulses while the numbers are fresh. */
+  .ow-pulse {
+    animation: ow-pulse 2.4s ease-in-out infinite;
+  }
+
+  /* 1px border with darker ticks marking each corner. */
+  .ow-ticked {
+    position: relative;
+    border: 1px solid var(--ow-line);
+    --tick: 9px;
+    --tick-c: var(--ow-line-strong);
+  }
+  .ow-ticked::before,
+  .ow-ticked::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--tick-c), var(--tick-c)) top left / var(--tick) 1px no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) top left / 1px var(--tick) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) top right / var(--tick) 1px no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) top right / 1px var(--tick) no-repeat;
+  }
+  .ow-ticked::after {
+    background:
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom left / var(--tick) 1px no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom left / 1px var(--tick) no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom right / var(--tick) 1px no-repeat,
+      linear-gradient(var(--tick-c), var(--tick-c)) bottom right / 1px var(--tick) no-repeat;
+  }
+
+  /* Raised cards: a white inner top edge and a soft drop shadow. */
+  .ow-lit {
+    position: relative;
+    box-shadow: var(--ow-shadow-lit);
+  }
+
+  /* Gold glow under the mouse pointer; GlowCard writes the pointer position into --mx and --my. */
+  .ow-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .ow-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--ow-gold-fill) 16%, transparent), transparent 70%);
+  }
+  .ow-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Section kicker: its data-n number, a short line, then the label. */
+  .ow-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ow-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  .ow-kicker::before {
+    content: attr(data-n);
+    color: var(--ow-fg);
+  }
+  .ow-kicker > i {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--ow-line-strong);
+  }
+
+  /* RiseIn: items start lowered, blurred and transparent, then settle one after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ow-appear[data-appear="armed"] [data-appear-item],
+    .ow-appear[data-appear="armed"]:not(:has([data-appear-item])) {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(4px);
+    }
+    .ow-appear[data-appear="in"] [data-appear-item],
+    .ow-appear[data-appear="in"]:not(:has([data-appear-item])) {
+      transition:
+        opacity 0.7s ease calc(var(--appear-i, 0) * var(--appear-step, 70ms)),
+        transform 0.9s var(--ow-ease-out) calc(var(--appear-i, 0) * var(--appear-step, 70ms)),
+        filter 0.7s ease calc(var(--appear-i, 0) * var(--appear-step, 70ms));
+    }
+  }
+  .ow-site[data-calm] .ow-appear [data-appear-item],
+  .ow-site[data-calm] .ow-appear {
+    filter: none !important;
+  }
+
+  /* Cards separated by 1px lines: the container's colour shows through 1px gaps. */
+  .ow-hairgrid {
+    display: grid;
+    gap: 1px;
+    background: var(--ow-line);
+    border: 1px solid var(--ow-line);
+  }
+  .ow-hairgrid > * {
+    background: var(--grid-cell, var(--ow-bg));
+  }
+  /* Inside .ow-hairgrid the cells stay visible and only their contents animate, so no grey block appears. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ow-hairgrid.ow-appear[data-appear] > [data-appear-item] {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+    .ow-hairgrid.ow-appear[data-appear="armed"] > [data-appear-item] > * {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .ow-hairgrid.ow-appear[data-appear="in"] > [data-appear-item] > * {
+      transition:
+        opacity 0.7s ease calc(var(--appear-i, 0) * var(--appear-step, 70ms)),
+        transform 0.9s var(--ow-ease-out) calc(var(--appear-i, 0) * var(--appear-step, 70ms));
+    }
+  }
+
+  /* Cut marks: L-shaped lines a few pixels outside each corner of a panel. */
+  .ow-cutmarks {
+    position: relative;
+    --cut: 14px;
+    --cut-gap: 10px;
+    --cut-c: var(--ow-line-strong);
+  }
+  .ow-cutmarks::before,
+  .ow-cutmarks::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--cut-gap) * -1);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .ow-cutmarks::before {
+    background:
+      linear-gradient(var(--cut-c), var(--cut-c)) left top / var(--cut) 1px no-repeat,
+      linear-gradient(var(--cut-c), var(--cut-c)) left top / 1px var(--cut) no-repeat,
+      linear-gradient(var(--cut-c), var(--cut-c)) right top / var(--cut) 1px no-repeat,
+      linear-gradient(var(--cut-c), var(--cut-c)) right top / 1px var(--cut) no-repeat;
+  }
+  .ow-cutmarks::after {
+    background:
+      linear-gradient(var(--cut-c), var(--cut-c)) left bottom / var(--cut) 1px no-repeat,
+      linear-gradient(var(--cut-c), var(--cut-c)) left bottom / 1px var(--cut) no-repeat,
+      linear-gradient(var(--cut-c), var(--cut-c)) right bottom / var(--cut) 1px no-repeat,
+      linear-gradient(var(--cut-c), var(--cut-c)) right bottom / 1px var(--cut) no-repeat;
+  }
+  @media (max-width: 639px) {
+    .ow-cutmarks {
+      --cut-gap: 6px;
+      --cut: 10px;
+    }
+  }
+
+  /* Dot texture for dark panels, fading out away from the top right. */
+  .ow-dot-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ow-fg) 22%, transparent) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(70% 80% at 85% 20%, black, transparent 75%);
+  }
+
+  /* Header bar: after a little scrolling it gains a border, blur and shadow and floats. */
+  .ow-bar {
+    border: 1px solid transparent;
+    transition:
+      max-width 0.45s var(--ow-ease-out),
+      margin-top 0.45s var(--ow-ease-out),
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      border-radius 0.45s var(--ow-ease-out);
+  }
+  .ow-bar[data-docked="true"] {
+    max-width: 1120px;
+    margin-top: 10px;
+    border-radius: 16px;
+    border-color: var(--ow-line);
+    background: color-mix(in srgb, var(--ow-bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #ffffff 55%, transparent),
+      0 12px 32px -20px rgba(22, 20, 15, 0.28);
+  }
+  .ow-site[data-calm] .ow-bar[data-docked="true"] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--ow-bg);
+  }
+
+  /* Header links: an underline scales in on hover and stays on the current page. */
+  .ow-navitem {
+    position: relative;
+    padding: 6px 0;
+  }
+  .ow-navitem::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ow-ease-out);
+  }
+  .ow-navitem:hover::after,
+  .ow-navitem[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* The mark: on hover the next coin slides in behind the one being paid. */
+  .ow-logo-hover svg path:first-child {
+    transition: transform 0.45s var(--ow-ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .group:hover .ow-logo-hover svg path:first-child {
+      transform: translateX(-1.6px);
+    }
+  }
+
+  /* The four numbered steps: the line between them draws in from the left. */
+  .ow-rule-draw {
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ow-appear[data-appear="armed"] .ow-rule-draw {
+      transform: scaleX(0);
+    }
+    .ow-appear[data-appear="in"] .ow-rule-draw {
+      transition: transform 1.6s var(--ow-ease-out) 0.15s;
+    }
+  }
+  .ow-step-node {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--ow-line-strong);
+    background: var(--ow-panel);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ow-fg);
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 6px var(--ow-surface);
+  }
+
+  /* HeroJourney: phases fade up and their dots fill as the example plays through. */
+  .ow-phase {
+    transition:
+      opacity 0.5s ease,
+      color 0.5s ease;
+  }
+  .ow-phase[data-lit="false"] {
+    opacity: 0.38;
+  }
+  .ow-phase-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1px solid var(--ow-line-strong);
+    background: var(--ow-panel);
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .ow-phase[data-lit="true"] .ow-phase-dot {
+    background: var(--ow-fg);
+    border-color: var(--ow-fg);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ow-fg) 10%, transparent);
+  }
+  .ow-phase-rail {
+    transform-origin: top;
+    transition: transform 0.6s var(--ow-ease-out);
+  }
+
+  /* MinuteStream: two copies of the same card row scroll together; the left copy is clipped to the left half (the
+     player's minute), the right copy to the right half (the Fiber payment), and a frosted pane covers the join. */
+  .ow-minutes {
+    position: relative;
+    height: 196px;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
+  }
+  .ow-minutes-track {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: max-content;
+    padding-left: 16px;
+  }
+  .ow-minutes-half {
+    position: absolute;
+    inset: 0;
+  }
+  .ow-minutes-played {
+    clip-path: inset(0 50% 0 0);
+  }
+  .ow-minutes-paid {
+    clip-path: inset(0 0 0 50%);
+  }
+  .ow-minutes-slab {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 50%;
+    width: 132px;
+    transform: translateX(-50%);
+    border-radius: 22px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ow-panel) 70%, transparent), color-mix(in srgb, var(--ow-warm-base) 70%, transparent));
+    border: 1px solid var(--ow-rim-line);
+    box-shadow:
+      0 24px 60px -30px color-mix(in srgb, var(--ow-gold-deep) 50%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--ow-gold-deep) 14%, transparent),
+      inset 0 1px 0 var(--ow-rim-line);
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    backdrop-filter: blur(22px) saturate(1.15);
+    overflow: hidden;
+  }
+  .ow-minutes-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent 49.5%, color-mix(in srgb, var(--ow-gold-deep) 45%, transparent) 50%, transparent 50.5%),
+      radial-gradient(70% 45% at 50% 100%, color-mix(in srgb, var(--ow-warm-deep) 80%, transparent), transparent 75%);
+  }
+  .ow-minutes-card {
+    flex: none;
+    width: 236px;
+    height: 128px;
+    border-radius: 18px;
+    background: var(--ow-panel);
+    border: 1px solid var(--ow-line);
+    box-shadow: var(--ow-shadow-card);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ow-minutes-move {
+      animation: ow-minutes 38s linear infinite;
+    }
+    .ow-minutes[data-paused] .ow-minutes-move {
+      animation-play-state: paused;
+    }
+  }
+  @media (max-width: 640px) {
+    .ow-minutes-slab {
+      width: 84px;
+    }
+    .ow-minutes-card {
+      width: 200px;
+    }
+  }
+  .ow-site[data-calm] .ow-minutes-slab {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ow-panel) 94%, transparent), color-mix(in srgb, var(--ow-warm-base) 94%, transparent));
+  }
+
+  /* SnippetCard colours: keywords gold, function names bold ink, comments italic and muted. */
+  .ow-code-kw {
+    color: var(--ow-code-kw);
+    font-weight: 500;
+  }
+  .ow-code-str {
+    color: var(--ow-code-str);
+  }
+  .ow-code-num {
+    color: var(--ow-code-num);
+  }
+  .ow-code-com {
+    color: var(--ow-code-com);
+    font-style: italic;
+  }
+  .ow-code-fn {
+    color: var(--ow-code-fn);
+    font-weight: 500;
+  }
+  .ow-code-prop {
+    color: var(--ow-code-prop);
+  }
+  .ow-code-punc {
+    color: var(--ow-code-punc);
+  }
+
+  /* NameBand: OWND in very large letters at the bottom of the page, only their top half visible, ink fading to gold. */
+  /* At 23.4cqw Archivo's four letters span about 96% of the width; the clip height keeps the upper part of the capitals. */
+  .ow-nameband {
+    --nb-size: 23.4cqw;
+    --nb-top: #1d1a14;
+    --nb-bottom: color-mix(in srgb, var(--accent) 48%, #efe7d6);
+    --nb-glow: color-mix(in srgb, var(--accent) 18%, transparent);
+    container-type: inline-size;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    user-select: none;
+  }
+  .ow-nameband-clip {
+    position: relative;
+    overflow: hidden;
+    height: calc(var(--nb-size) * 0.44);
+  }
+  .ow-nameband-glow {
+    position: absolute;
+    inset: 10% -15% -80%;
+    pointer-events: none;
+    background: radial-gradient(45% 55% at 50% 70%, var(--nb-glow), transparent 72%);
+  }
+  .ow-nameband-word {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    white-space: nowrap;
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--nb-size);
+    line-height: 1;
+    margin-top: -0.107em;
+    font-weight: 900;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.02em;
+  }
+  .ow-nameband-word span {
+    display: inline-block;
+    color: transparent;
+    background-image: linear-gradient(180deg, var(--nb-top) 17%, var(--nb-bottom) 56%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ow-nameband[data-state="armed"] .ow-nameband-word span {
+      transform: translateY(62%);
+      opacity: 0;
+      filter: blur(10px);
+    }
+    .ow-nameband[data-state="armed"] .ow-nameband-glow {
+      opacity: 0;
+    }
+    .ow-nameband[data-state="in"] .ow-nameband-word span {
+      transition:
+        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 85ms),
+        opacity 0.7s ease calc(var(--i) * 85ms),
+        filter 0.9s ease calc(var(--i) * 85ms);
+    }
+    .ow-nameband[data-state="in"] .ow-nameband-glow {
+      transition: opacity 1.6s ease 0.2s;
+    }
+  }
+  .ow-site[data-calm] .ow-nameband .ow-nameband-word span {
+    filter: none;
+  }
+
+  /* Not-found page: an outlined "404" behind the text, and the text sliding up once on load. */
+  .ow-missing {
+    position: absolute;
+    top: clamp(72px, 9vw, 112px);
+    right: clamp(20px, 5vw, 64px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .ow-missing::before {
+    content: "404";
+    display: block;
+    font-size: clamp(120px, 21vw, 300px);
+    font-weight: 200;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: transparent;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ow-fg) 9%, transparent), transparent 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--ow-gold-deep) 30%, transparent);
+  }
+  @media (max-width: 639.98px) {
+    .ow-missing {
+      top: 64px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ow-rise {
+      animation: ow-rise 0.95s var(--ow-ease-out) both;
+      animation-delay: calc(var(--d, 0) * 90ms + 60ms);
+    }
+    .ow-site[data-calm] .ow-rise {
+      animation-name: ow-rise-lite;
+    }
+  }
+}
+
+@keyframes ow-sway {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1.06);
+  }
+}
+@keyframes ow-shimmer-move {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+@keyframes ow-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.72);
+  }
+}
+@keyframes ow-minutes {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes ow-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes ow-rise-lite {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
