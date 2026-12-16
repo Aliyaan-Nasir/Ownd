@@ -1,0 +1,211 @@
+.pilot {
+  margin-bottom: var(--s-6);
+}
+
+/* A quiet live marker beside a panel's title: it refreshes on its own. */
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live::before {
+    animation: live 2s ease-in-out infinite;
+  }
+}
+
+@keyframes live {
+  50% {
+    box-shadow: 0 0 0 5px var(--ok-soft);
+  }
+}
+
+/* Six figures: three a row, two on phones. */
+.stats > dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6);
+  margin-top: var(--s-6);
+  align-items: start;
+}
+
+.span2 {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.ratio {
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+.ratio strong {
+  color: var(--text-1);
+}
+
+/* ---------- arriving payments ---------- */
+.payTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.payTable th,
+.payTable td {
+  padding: 10px var(--s-3);
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.payTable th {
+  border-top: 0;
+  padding-top: 0;
+  color: var(--text-3);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.payTable th:first-child,
+.payTable td:first-child {
+  padding-left: 0;
+}
+
+.payTable th:last-child,
+.payTable td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.payMinute {
+  color: var(--text-3);
+}
+
+.payAmount {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.payFee {
+  color: var(--text-3);
+}
+
+.payLabel {
+  display: none;
+}
+
+.arrived {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ok);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.pending {
+  color: var(--text-3);
+  font-size: var(--t-xs);
+}
+
+.kv {
+  margin: 0;
+  display: grid;
+  border-top: 1px solid var(--hairline);
+}
+
+.kvRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--t-sm);
+}
+
+.kvRow dt {
+  color: var(--text-3);
+  flex: none;
+}
+
+.kvRow dd {
+  margin: 0;
+  text-align: right;
+  min-width: 0;
+}
+
+.screenForm {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 640px;
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .stats > dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .payTable thead {
+    display: none;
+  }
+  .payTable,
+  .payTable tbody {
+    display: block;
+  }
+  .payTable tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px var(--s-3);
+    padding: 10px 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .payTable tr:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .payTable td,
+  .payTable td:first-child,
+  .payTable td:last-child {
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .payStatus {
+    grid-row: 1;
+    grid-column: 4;
+    justify-self: end;
+  }
+  .payHash {
+    grid-column: 1 / -1;
+  }
+  .payLabel {
+    display: inline;
+  }
+}
