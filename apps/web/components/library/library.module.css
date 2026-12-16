@@ -1,0 +1,620 @@
+.page {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.page > header {
+  margin-bottom: 0;
+}
+
+/* The figures sit in one row on wide screens, two by two below that, stacked on small phones. */
+.stats3 dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stats4 dl {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .stats4 dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stats3 dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 340px) {
+  .stats4 dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- guest card: the first thing someone new sees ---------- */
+.guest {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-8);
+}
+
+.guestHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.guestMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg);
+  box-shadow: var(--highlight);
+}
+
+.guestTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.guestLead {
+  margin-top: 4px;
+  max-width: 68ch;
+  color: var(--text-2);
+  font-size: var(--t-sm);
+  line-height: 1.7;
+}
+
+.paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.pathHead {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.pathTitle {
+  font-size: var(--t-base);
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.pathBody {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: var(--t-sm);
+  line-height: 1.65;
+}
+
+.pathAction {
+  margin-top: auto;
+  padding-left: calc(38px + var(--s-3));
+}
+
+.pathLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-text);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pathLink:hover {
+  text-decoration: underline;
+}
+
+.restore {
+  color: var(--text-3);
+  font-size: var(--t-sm);
+  line-height: 1.55;
+}
+
+.restore a {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* ---------- try it on testnet: a compact strip ---------- */
+.try {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-surface);
+  background: linear-gradient(100deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 30%, var(--surface)) 60%);
+  box-shadow: var(--highlight);
+}
+
+.tryIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-text);
+}
+
+.tryText {
+  flex: 1;
+  min-width: 0;
+}
+
+.tryTitle {
+  font-size: var(--t-base);
+  font-weight: 600;
+}
+
+.tryBody {
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: var(--t-sm);
+  line-height: 1.55;
+}
+
+.tryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.tryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--highlight);
+  color: var(--text-1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.tryLink svg {
+  color: var(--accent-text);
+}
+
+.tryLink:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+/* ---------- per-game progress: one bar per game, the whole price ---------- */
+.bars {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 12rem);
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.barTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-1);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  text-decoration: none;
+}
+
+.barTitle:hover {
+  text-decoration: underline;
+}
+
+.barTrack {
+  display: flex;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  overflow: hidden;
+}
+
+.barFree {
+  height: 100%;
+  background: repeating-linear-gradient(135deg, var(--accent-line) 0 2px, var(--accent-soft) 2px 5px);
+}
+
+.barPaid {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  transition: width var(--dur-2) var(--ease-out);
+}
+
+.barFigure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  min-width: 0;
+  font-size: var(--t-xs);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barFigure strong {
+  color: var(--text-1);
+  font-size: var(--t-sm);
+}
+
+.barKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  color: var(--text-3);
+  font-size: var(--t-xs);
+}
+
+.barKey span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.barKey i {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  border-radius: var(--r-pill);
+}
+
+.keyFree {
+  background: repeating-linear-gradient(135deg, var(--accent-line) 0 2px, var(--accent-soft) 2px 5px);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.keyPaid {
+  background: var(--accent);
+}
+
+/* ---------- games ---------- */
+.games {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-2);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+}
+
+.sectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-base);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--hover);
+  color: var(--text-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionNote {
+  color: var(--text-3);
+  font-size: var(--t-sm);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--s-5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--highlight), var(--shadow-lift);
+}
+
+.card:focus-within {
+  box-shadow: var(--highlight), var(--shadow-lift), 0 0 0 2px var(--accent-line);
+}
+
+.coverWrap {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: calc(var(--r-surface) - 1px) calc(var(--r-surface) - 1px) 0 0;
+}
+
+.coverWrap img,
+.coverWrap > div {
+  transition: transform 900ms var(--ease-out);
+}
+
+.card:hover .coverWrap img,
+.card:hover .coverWrap > div {
+  transform: scale(1.03);
+}
+
+.skeletonCover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+/* Top right: covers carry their own titles and art at the top left. */
+.ownedBadge {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  background-color: var(--accent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 60%);
+  color: var(--accent-ink);
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 18px -6px rgba(22, 20, 15, 0.5);
+}
+
+.cardBody {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-5) var(--s-4);
+  flex: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The title's link covers the whole card; the Play link sits above it. */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--r-surface);
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.credit {
+  color: var(--text-3);
+  font-size: var(--t-sm);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.blurb {
+  margin-top: var(--s-1);
+  color: var(--text-2);
+  font-size: var(--t-sm);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: calc(2 * 1.55em);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.progressText {
+  display: grid;
+  gap: 1px;
+  font-size: var(--t-xs);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressText strong {
+  color: var(--text-1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+/* The same two rows on every card, whichever button it has: price and button, then the terms across the whole foot. */
+.cardFoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "price play"
+    "terms terms";
+  align-items: center;
+  gap: 2px var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  border-radius: 0 0 calc(var(--r-surface) - 1px) calc(var(--r-surface) - 1px);
+}
+
+.price {
+  grid-area: price;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.terms {
+  grid-area: terms;
+  color: var(--text-3);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.play {
+  grid-area: play;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--r-control);
+  background-color: var(--accent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 55%);
+  color: var(--accent-ink);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 18px -8px rgba(201, 154, 69, 0.7);
+  transition: background-color var(--dur) var(--ease);
+}
+
+a.play {
+  position: relative;
+  z-index: 2;
+}
+
+.play:hover,
+.card:hover span.play {
+  background-color: var(--accent-strong);
+}
+
+.adults {
+  color: var(--text-3);
+  font-size: var(--t-sm);
+}
+
+/* The links go under the text once the strip is too narrow to hold both on one line. */
+@media (max-width: 1180px) {
+  .try {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .tryText {
+    flex-basis: calc(100% - 38px - var(--s-4));
+  }
+  .tryLinks {
+    flex-basis: 100%;
+    padding-left: calc(38px + var(--s-4));
+  }
+}
+
+@media (max-width: 760px) {
+  .tryLinks {
+    padding-left: 0;
+  }
+  .guest {
+    padding: var(--s-5);
+  }
+  .guestHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+  .paths {
+    grid-template-columns: 1fr;
+  }
+  .barRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title figure"
+      "track track";
+    gap: var(--s-2) var(--s-3);
+  }
+  .barTitle {
+    grid-area: title;
+  }
+  .barTrack {
+    grid-area: track;
+  }
+  .barFigure {
+    grid-area: figure;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .pathAction {
+    padding-left: 0;
+  }
+  .barFigure span {
+    display: none;
+  }
+}
