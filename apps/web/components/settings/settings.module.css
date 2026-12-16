@@ -1,0 +1,149 @@
+.page {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.page > header {
+  margin-bottom: 0;
+}
+
+.section {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sectionTitle {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.sectionDescription {
+  margin-top: 2px;
+  font-size: var(--t-sm);
+  color: var(--text-3);
+}
+
+.rows {
+  display: grid;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-6);
+  padding: var(--s-4) 0;
+}
+
+.row:first-child {
+  padding-top: 0;
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--hairline);
+}
+
+.rowText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.rowDetail {
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--text-3);
+  max-width: 58ch;
+}
+
+.rowControl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.value {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+
+.muted {
+  color: var(--text-3);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+}
+
+/* ---------- budget ---------- */
+.budget {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.meterBlock {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.meterTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  color: var(--text-2);
+}
+
+.meterTop strong {
+  color: var(--text-1);
+}
+
+.meter {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--sunken-2);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  transition: width var(--dur-slow) var(--ease);
+}
+
+@media (max-width: 620px) {
+  .section {
+    padding: var(--s-5);
+  }
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
