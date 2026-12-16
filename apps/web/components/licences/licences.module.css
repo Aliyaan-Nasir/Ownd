@@ -1,0 +1,185 @@
+.page {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.page > header {
+  margin-bottom: 0;
+}
+
+.stats dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.loading {
+  display: grid;
+  gap: var(--s-3);
+}
+
+/* The table runs edge to edge inside its surface, under the title. */
+.listCard {
+  overflow: hidden;
+}
+
+.listHead {
+  padding: var(--s-5) var(--s-6) var(--s-4);
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: var(--s-6);
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: var(--s-6);
+}
+
+.table thead th {
+  border-top: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+
+.table tbody th,
+.table tbody td {
+  padding-top: var(--s-4);
+  padding-bottom: var(--s-4);
+  color: var(--text-2);
+}
+
+.game {
+  font-weight: 600;
+}
+
+.gameCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.game a {
+  color: var(--text-1);
+  text-decoration: none;
+}
+
+.game a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.tx {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+}
+
+.explorer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.explorer:hover {
+  text-decoration: underline;
+}
+
+.status {
+  display: inline-grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.muted {
+  color: var(--text-3);
+  font-size: var(--t-xs);
+  line-height: 1.5;
+}
+
+.muted a {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .stats dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .stats dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones and narrow tablets: each licence becomes a small labelled block. */
+@media (max-width: 860px) {
+  .listHead {
+    padding: var(--s-5) var(--s-5) var(--s-3);
+  }
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+  .table tbody tr {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-4) var(--s-5);
+    border-top: 1px solid var(--hairline);
+  }
+  .table tbody th,
+  .table tbody td,
+  .table tbody th:first-child,
+  .table tbody td:first-child,
+  .table tbody td:last-child {
+    padding: 0;
+    border-top: 0;
+  }
+  .table tbody th {
+    font-size: var(--t-base);
+  }
+  .table tbody td {
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .table tbody td > * {
+    justify-self: start;
+  }
+  .table tbody td::before {
+    content: attr(data-label);
+    color: var(--text-3);
+    font-size: var(--t-xs);
+  }
+}
+
+@media (max-width: 420px) {
+  .table tbody td {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
