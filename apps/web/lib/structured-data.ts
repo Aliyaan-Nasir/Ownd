@@ -4,7 +4,7 @@
  * them in dollars on this network.
  */
 import { formatCkb, type GamePublic } from "@ownd/core";
-import { CHAIN, IS_MAINNET, rateNote } from "./env";
+import { CHAIN, DISPLAY_RATE, IS_MAINNET, NETWORK_RULES, rateNote } from "./env";
 import { centsPerMinute, dollars, REPO_URL, SITE_URL, TAGLINE } from "./site";
 
 type Json = Record<string, unknown>;
@@ -15,9 +15,10 @@ function ckbNumber(shannons: string): string {
 }
 
 function moneyNote(): string {
+  const shown = DISPLAY_RATE.kind === "demo" ? "at a fixed 1 CKB = 1 cent" : `at ${rateNote()}`;
   return IS_MAINNET
-    ? `Payments are real CKB on ${CHAIN.label}, shown in dollars at ${rateNote()}.`
-    : `Payments are test CKB on ${CHAIN.label} from Ownd's sponsor, so there is nothing to buy; the site shows them in dollars at ${rateNote()}.`;
+    ? `Payments are real CKB on ${CHAIN.label}, shown in dollars ${shown}.`
+    : `Payments are test CKB on ${CHAIN.label}${NETWORK_RULES.sponsor ? " from Ownd's sponsor, so there is nothing to buy" : ""}; the site shows them in dollars ${shown}.`;
 }
 
 export function siteJsonLd(): Json {
