@@ -407,6 +407,16 @@ export const reportRequest = z.object({ slug, sessionId: id.nullable(), reason: 
 
 /** Public: what a browser needs to dial the hub in the device check. */
 export const hubInfoResponse = z.object({ pubkey: z.string(), peerAddress: z.string() });
+/** Public: `GET /api/health`, answered with 200, or 503 when the database is down. `ok` also needs the hub to answer. */
+export const healthResponse = z.object({
+  ok: z.boolean(),
+  db: z.boolean(),
+  hub: z.object({ ok: z.boolean(), pubkey: z.string().nullable() }),
+  /** Whether this API accepts game uploads. */
+  builds: z.boolean(),
+  /** Server time, Unix milliseconds. */
+  time: z.number(),
+});
 /** What a deployment is: its network, the rules it applies, its dollar display rate and whether it admits new wallets. */
 export const networkResponse = z.object({
   network: z.enum(["testnet", "mainnet"]),

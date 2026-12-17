@@ -1,0 +1,51 @@
+# Ownd
+
+> Play first. Own it as you play. You never pay more than the price. Ownd is a play page and small store for short web games on the Fiber Network: the first 10 minutes are free, then a wallet inside the page pays each minute of play over a Fiber payment channel, and when the payments reach the game's price the player's own key mints an ownership licence (a Spore) on CKB. Live on CKB testnet (test CKB, nothing to buy) and as a capped pilot on CKB mainnet.
+
+This file is for agents reading the repository. The live sites serve their own llms.txt (https://tryownd.site/llms.txt).
+Ownd is source-available under the Ownd Community License 1.0 (LICENSE): anyone may run, study, change and share it; building it into a different product needs written permission.
+Repository: https://github.com/Aliyaan-Nasir/Ownd
+
+## Start here
+
+- [Review in 10 minutes](docs/review.md): what to try, what to look at, the tests, the on-chain checks with exact commands, and where each claim's evidence lives.
+- [README](README.md): the product, how a minute is paid, what is real and what is simulated, testnet and mainnet.
+- [Evidence](docs/evidence.md): every measured number from recorded runs on testnet and mainnet, with transaction hashes and the command that reproduces it.
+- [Testing](docs/testing.md): what each test suite covers and how many tests it has.
+
+## Live
+
+- [Testnet site](https://tryownd.site): free, with test CKB from Ownd's sponsor.
+- [Mainnet site](https://mainnet.tryownd.site): real CKB, small capped amounts.
+- [Testnet API](https://api.tryownd.site/api/games) and [mainnet API](https://api.mainnet.tryownd.site/api/games): public read-only routes, described in OpenAPI 3.1 at https://tryownd.site/openapi.json and https://mainnet.tryownd.site/openapi.json.
+- [Testnet MCP server](https://mcp.tryownd.site/mcp) and [mainnet MCP server](https://mcp.mainnet.tryownd.site/mcp): Streamable HTTP, stateless, no authentication, read-only tools list_games, get_game, ownership_cost, game_dashboard, verify_licence and network_status; described at https://tryownd.site/.well-known/mcp.json.
+- The earlier addresses https://ownd-rose.vercel.app and https://ownd-mainnet.vercel.app still serve: a wallet and its passkey belong to the address they were made on.
+
+## Verify the claims
+
+- `pnpm install --frozen-lockfile` then `pnpm verify`: typecheck, lint, every unit and integration test, repo hygiene and the README's commands and links, in one command.
+- `pnpm ops src/verify-chain.ts`: checks the testnet journey's licence (0xb6d8b2c580d6f30c266f1f8bdc35c48f5bf608295b674effd663cd98547e885d) from public chain data alone, 11 checks.
+- `pnpm ops src/verify-chain.ts --mainnet 0xa652ea7a82ec5548c4be17df9b795e2b172b1fb936d7aa9067f7929b18e96724`: the same for the first licence bought with real CKB on mainnet.
+- The MCP tool verify_licence runs the same checks (packages/chain) for any licence transaction.
+- `cd apps/web && pnpm exec playwright test`: browser tests of the web app against its mock backend; `pnpm exec playwright test -c playwright.mainnet.config.ts` for the mainnet build.
+
+## Code
+
+- [apps/web](apps/web): Next.js player app and developer portal; the play controller is apps/web/lib/play/controller.ts.
+- [apps/api](apps/api/README.md): Fastify API and jobs: sessions, per-minute invoices (apps/api/src/services/minutes.ts), channel acceptance, lost-channel recovery (services/recovery.ts), watchtower relay and settlement forwarding (services/settlements.ts). Holds no wallet keys and no player balance.
+- [apps/gamehost](apps/gamehost/README.md): serves each game from its own origin with an injected pause shim.
+- [apps/mcp](apps/mcp/README.md): the read-only MCP server; setup for Claude Code, Claude Desktop and Cursor.
+- [packages/core](packages/core/src): pricing in bigint shannons, the minute engine (meter.ts), signed play evidence, the licence format, the API contract (api.ts), the OpenAPI description (openapi.ts) and the network rules (network.ts).
+- [packages/wallet](packages/wallet/src): the in-page Fiber wallet (fiber-js), passkey wrapping, the link loop and stall watchdog.
+- [packages/chain](packages/chain/src): on-chain licence verification, shared by ops/src/verify-chain.ts and the MCP server.
+- [packages/fiber](packages/fiber): typed client for the Fiber node's JSON-RPC.
+- [packages/play-token](packages/play-token) and [docs/multiplayer.md](docs/multiplayer.md): Ed25519 play tokens for games with their own servers; example in examples/multiplayer.
+- [ops/src](ops/src): local stack, live drills (harness/), spikes (spikes/) and verify.ts.
+- [infra/gcp](infra/gcp): the hosted backend (one VM, systemd, Caddy) and its deploy script.
+
+## Optional
+
+- [Mainnet pilot](docs/mainnet.md): the stricter rules, the caps and how mainnet was brought up.
+- [Security](SECURITY.md): every protection and how it is tested.
+- [Bundled games](games/README.md): two MIT-licensed games used with credit to their authors.
+- [Fiber Network](https://www.fiber.world/) and [Spore protocol](https://github.com/sporeprotocol/spore-contract).

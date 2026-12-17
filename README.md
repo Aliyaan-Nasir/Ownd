@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="docs/review.md"><b>Review in 10 minutes</b></a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#your-money-stays-yours">Your money</a> ·
@@ -26,6 +27,9 @@
 </p>
 
 ---
+
+> **Reviewing Ownd, or an AI agent?** Start with [Review in 10 minutes](docs/review.md): what to try, the tests, the on-chain checks with exact commands, and where each claim's evidence lives.
+> Agents reading the repository: [llms.txt](llms.txt).
 
 ## Play first. Own it as you play.
 
@@ -203,7 +207,11 @@ See [docs/testing.md](docs/testing.md) and [docs/evidence.md](docs/evidence.md).
 ## For AI agents
 
 - **MCP server:** `https://mcp.tryownd.site/mcp` (mainnet: `https://mcp.mainnet.tryownd.site/mcp`), Streamable HTTP, read-only: games, prices and ownership cost, public dashboards, network status, and on-chain licence verification. Setup for Claude Code, Claude Desktop and Cursor: [apps/mcp/README.md](apps/mcp/README.md).
-- **llms.txt:** [/llms.txt](https://tryownd.site/llms.txt) and [/llms-full.txt](https://tryownd.site/llms-full.txt).
+- **llms.txt:** [/llms.txt](https://tryownd.site/llms.txt) and [/llms-full.txt](https://tryownd.site/llms-full.txt) on each site, and [llms.txt](llms.txt) for the repository.
+- **OpenAPI 3.1** of the public read-only API: [/openapi.json](https://tryownd.site/openapi.json), generated from the API contract and checked against the API's routes.
+- **MCP server description:** [/.well-known/mcp.json](https://tryownd.site/.well-known/mcp.json) (endpoint, transport, tools, network).
+- **Structured data:** schema.org JSON-LD on the landing (WebApplication) and on each game page (VideoGame with its author, code licence and price).
+- **Review guide:** [docs/review.md](docs/review.md).
 
 ## Roadmap
 
