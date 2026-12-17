@@ -4,8 +4,11 @@ export const SERVER_NAME = "ownd";
 /** Keep in step with package.json (a test checks). */
 export const SERVER_VERSION = "0.1.0";
 
-export const DEFAULT_API_URL = "https://api.35-224-0-63.sslip.io";
-export const DEFAULT_SITE_URL = "https://ownd-rose.vercel.app";
+/** Ownd's hosted API and site for each network, used when OWND_API_URL or OWND_SITE_URL is unset. */
+export const DEFAULT_URLS = {
+  testnet: { api: "https://api.tryownd.site", site: "https://tryownd.site" },
+  mainnet: { api: "https://api.mainnet.tryownd.site", site: "https://mainnet.tryownd.site" },
+} as const;
 /** ops/src/lib/ports.ts `mcp`. */
 export const DEFAULT_HTTP_PORT = 43003;
 export const DEFAULT_HTTP_HOST = "127.0.0.1";
@@ -47,8 +50,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     network,
     usdPerCkb: usd,
     usdRateDate: env.OWND_USD_RATE_DATE || null,
-    apiUrl: trimSlash(env.OWND_API_URL || DEFAULT_API_URL),
-    siteUrl: trimSlash(env.OWND_SITE_URL || DEFAULT_SITE_URL),
+    apiUrl: trimSlash(env.OWND_API_URL || DEFAULT_URLS[network].api),
+    siteUrl: trimSlash(env.OWND_SITE_URL || DEFAULT_URLS[network].site),
     apiTimeoutMs: positiveInt("OWND_API_TIMEOUT_MS", env.OWND_API_TIMEOUT_MS, 10_000),
     chainDeadlineMs: positiveInt("OWND_CHAIN_DEADLINE_MS", env.OWND_CHAIN_DEADLINE_MS, 30_000),
     http: {

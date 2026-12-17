@@ -6,7 +6,7 @@ import { startHttpServer, type HttpServerHandle } from "../src/http";
 import { createServerFactory } from "../src/server";
 import { onFreePort, rawRequest, testDeps } from "./helpers";
 
-const PUBLIC_HOST = "mcp.35-224-0-63.sslip.io";
+const PUBLIC_HOST = "mcp.tryownd.site";
 const INIT = JSON.stringify({
   jsonrpc: "2.0",
   id: 1,

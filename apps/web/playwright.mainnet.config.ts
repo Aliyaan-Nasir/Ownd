@@ -30,7 +30,7 @@ export default defineConfig({
       NEXT_PUBLIC_OWND_NETWORK: "mainnet",
       NEXT_PUBLIC_USD_PER_CKB: "0.00125",
       NEXT_PUBLIC_USD_RATE_DATE: "2026-12-15",
-      NEXT_PUBLIC_OTHER_NETWORK_URL: "https://ownd-rose.vercel.app",
+      NEXT_PUBLIC_OTHER_NETWORK_URL: "https://tryownd.site",
     },
   },
 });

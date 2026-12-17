@@ -33,11 +33,11 @@ import type { Role } from "../lib/keys";
 import { VAR_DIR } from "../lib/paths";
 import { withdrawAll } from "./wallet-page";
 
-const BASE = (process.argv[2] ?? "https://ownd-rose.vercel.app").replace(/\/$/, "");
+const BASE = (process.argv[2] ?? "https://tryownd.site").replace(/\/$/, "");
 const PAID = Number(process.argv[3] ?? 3);
 const WATCH_MIN = Number(process.argv[4] ?? 5);
 const OUT = join(VAR_DIR, process.env.E2E_OUT ?? "e2e-restore");
-const API = process.env.E2E_API ?? "https://api.35-224-0-63.sslip.io";
+const API = process.env.E2E_API ?? "https://api.tryownd.site";
 /** Restart the testnet API (as a deploy does) after the first paid minute: every page's watchtower link drops. */
 const RESTART_API = process.env.E2E_RESTART_API === "1";
 const [DEPOSIT_ROLE, DEPOSIT_CKB] = (process.env.E2E_DEPOSIT ?? "").split(":");

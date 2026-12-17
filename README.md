@@ -5,8 +5,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://ownd-rose.vercel.app"><img alt="Testnet: live" src="https://img.shields.io/badge/testnet-live-F2B544?style=flat-square&labelColor=0D0C0A"></a>
-  <a href="https://ownd-mainnet.vercel.app"><img alt="Mainnet: live pilot" src="https://img.shields.io/badge/mainnet-live%20pilot-F2B544?style=flat-square&labelColor=0D0C0A"></a>
+  <a href="https://tryownd.site"><img alt="Testnet: live" src="https://img.shields.io/badge/testnet-live-F2B544?style=flat-square&labelColor=0D0C0A"></a>
+  <a href="https://mainnet.tryownd.site"><img alt="Mainnet: live pilot" src="https://img.shields.io/badge/mainnet-live%20pilot-F2B544?style=flat-square&labelColor=0D0C0A"></a>
   <a href="https://github.com/nervosnetwork/fiber"><img alt="Fiber v0.10.1" src="https://img.shields.io/badge/Fiber-v0.10.1-9D9486?style=flat-square&labelColor=0D0C0A"></a>
   <a href="#ownership-on-chain"><img alt="Licences: Spore on CKB" src="https://img.shields.io/badge/licences-Spore%20on%20CKB-9D9486?style=flat-square&labelColor=0D0C0A"></a>
   <a href="docs/testing.md"><img alt="Tests: 833 passing" src="https://img.shields.io/badge/tests-833%20passing-9D9486?style=flat-square&labelColor=0D0C0A"></a>
@@ -38,16 +38,17 @@ Developers upload an HTML5 zip, set a price and a typical playthrough length, sh
 
 | | Site | Money |
 |---|---|---|
-| **Testnet** | **https://ownd-rose.vercel.app** | Test CKB from Ownd's sponsor; nothing to buy |
-| **Mainnet** | **https://ownd-mainnet.vercel.app** | Real CKB, as a capped pilot |
+| **Testnet** | **https://tryownd.site** | Test CKB from Ownd's sponsor; nothing to buy |
+| **Mainnet** | **https://mainnet.tryownd.site** | Real CKB, as a capped pilot |
 
 Open either in a modern browser on a computer or a phone; there is nothing to install.
+The earlier addresses, https://ownd-rose.vercel.app and https://ownd-mainnet.vercel.app, keep working: a wallet and its passkey belong to the address they were made on, so a wallet made there opens only there.
 The web app runs on Vercel; the API, the game host, the MCP server and the Fiber hub, developer and watchtower nodes run on one Google Cloud VM behind Caddy.
 
 ## Try it
 
 Every game fits the screen it is played on: a game declares the smallest screen it was designed for, and on smaller screens Ownd scales the whole game down so nothing is cut off.
-To see whether a device is ready, open [/play/diagnostics](https://ownd-rose.vercel.app/play/diagnostics): it checks everything the in-page wallet uses in about 20 seconds.
+To see whether a device is ready, open [/play/diagnostics](https://tryownd.site/play/diagnostics): it checks everything the in-page wallet uses in about 20 seconds.
 
 1. Open the library and pick **Elevator Saga**: the price ($3.00), "own it after about 2 hours", the author credit and the MIT licence.
 2. Press **Play** and confirm you are an adult: the game starts at once while a Fiber node starts in the page, the testnet sponsor funds it and it opens a channel to Ownd's hub (about 90 seconds).
@@ -195,14 +196,14 @@ See [docs/testing.md](docs/testing.md) and [docs/evidence.md](docs/evidence.md).
 | Technical soundness | Exactly-once minutes, pay-one-ahead, the stall watchdog that keeps browser channels alive through network cuts, the watchtower link guard, and the findings in [docs/evidence.md](docs/evidence.md) |
 | User friendliness | "% owned" instead of a meter, a hard cap at the price, 10 free minutes, a daily budget, a free minute after a crash, money that comes back after a cleared browser |
 | Market viability | Developers keep 90% of every engaged minute instead of fractions of a cent from ads |
-| Documentation quality | This README, [docs/](docs), [SECURITY.md](SECURITY.md), the READMEs of [apps/api](apps/api/README.md), [apps/gamehost](apps/gamehost/README.md), [apps/mcp](apps/mcp/README.md) and [infra/deploy](infra/deploy/README.md), [llms.txt](https://ownd-rose.vercel.app/llms.txt) |
+| Documentation quality | This README, [docs/](docs), [SECURITY.md](SECURITY.md), the READMEs of [apps/api](apps/api/README.md), [apps/gamehost](apps/gamehost/README.md), [apps/mcp](apps/mcp/README.md) and [infra/deploy](infra/deploy/README.md), [llms.txt](https://tryownd.site/llms.txt) |
 | Practical usefulness | Any HTML5 game uploads as a zip, priced in minutes; the licence is a CKB cell other stores can check |
 | Potential for further development | Live on mainnet with guardrails, play tokens for multiplayer games, and the roadmap below |
 
 ## For AI agents
 
-- **MCP server:** `https://mcp.35-224-0-63.sslip.io/mcp` (mainnet: `https://mcp.main.35-224-0-63.sslip.io/mcp`), Streamable HTTP, read-only: games, prices and ownership cost, public dashboards, network status, and on-chain licence verification. Setup for Claude Code, Claude Desktop and Cursor: [apps/mcp/README.md](apps/mcp/README.md).
-- **llms.txt:** [/llms.txt](https://ownd-rose.vercel.app/llms.txt) and [/llms-full.txt](https://ownd-rose.vercel.app/llms-full.txt).
+- **MCP server:** `https://mcp.tryownd.site/mcp` (mainnet: `https://mcp.mainnet.tryownd.site/mcp`), Streamable HTTP, read-only: games, prices and ownership cost, public dashboards, network status, and on-chain licence verification. Setup for Claude Code, Claude Desktop and Cursor: [apps/mcp/README.md](apps/mcp/README.md).
+- **llms.txt:** [/llms.txt](https://tryownd.site/llms.txt) and [/llms-full.txt](https://tryownd.site/llms-full.txt).
 
 ## Roadmap
 

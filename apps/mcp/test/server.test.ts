@@ -351,8 +351,12 @@ describe("resources", () => {
 describe("config", () => {
   it("defaults to the hosted API and site", () => {
     const c = loadConfig({});
-    expect(c).toMatchObject({ apiUrl: "https://api.35-224-0-63.sslip.io", siteUrl: "https://ownd-rose.vercel.app", http: { host: "127.0.0.1", port: 43003 } });
+    expect(c).toMatchObject({ apiUrl: "https://api.tryownd.site", siteUrl: "https://tryownd.site", http: { host: "127.0.0.1", port: 43003 } });
     expect(c.http.allowedHosts).toEqual(["localhost", "127.0.0.1", "[::1]"]);
+  });
+
+  it("defaults to the hosted mainnet API and site on mainnet", () => {
+    expect(loadConfig({ OWND_NETWORK: "mainnet" })).toMatchObject({ apiUrl: "https://api.mainnet.tryownd.site", siteUrl: "https://mainnet.tryownd.site" });
   });
 
   it("reads overrides from the environment", () => {

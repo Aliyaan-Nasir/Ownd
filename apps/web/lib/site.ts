@@ -1,10 +1,18 @@
 /** Public facts about the deployment, for metadata, the sitemap and the files written for AI agents. */
 import { formatUsd, gamesResponse, shannonsToCents, type GamePublic } from "@ownd/core";
-import "./env";
+import { NETWORK } from "./env";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ownd-rose.vercel.app").replace(/\/$/, "");
-export const API_URL = (process.env.OWND_API_ORIGIN ?? "https://api.35-224-0-63.sslip.io").replace(/\/$/, "");
-export const MCP_URL = process.env.OWND_MCP_URL ?? "https://mcp.35-224-0-63.sslip.io/mcp";
+/** Ownd's hosted deployments, one per network; the environment overrides them for any other deployment. */
+export const HOSTED = {
+  testnet: { site: "https://tryownd.site", api: "https://api.tryownd.site", mcp: "https://mcp.tryownd.site/mcp" },
+  mainnet: { site: "https://mainnet.tryownd.site", api: "https://api.mainnet.tryownd.site", mcp: "https://mcp.mainnet.tryownd.site/mcp" },
+} as const;
+export const REPO_URL = "https://github.com/Aliyaan-Nasir/Ownd";
+
+const hosted = HOSTED[NETWORK];
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || hosted.site).replace(/\/$/, "");
+export const API_URL = (process.env.OWND_API_ORIGIN || hosted.api).replace(/\/$/, "");
+export const MCP_URL = process.env.OWND_MCP_URL || hosted.mcp;
 export const TAGLINE = "Play first. Own it as you play. You never pay more than the price.";
 
 /** The live game list, straight from the API; empty if the API cannot be reached in time. */
