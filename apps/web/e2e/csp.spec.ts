@@ -29,6 +29,10 @@ test("every page carries the nonce CSP and loads its scripts, fonts and images w
     const violations = await page.evaluate(() => (window as unknown as { __cspViolations: string[] }).__cspViolations);
     expect(violations, path).toEqual([]);
   }
+  // The landing's structured data is in the page and, being a data block, raised no violation above.
+  await page.goto("/");
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}") as { "@graph": Array<{ "@type": string }> };
+  expect(ld["@graph"][0]?.["@type"]).toBe("WebApplication");
   await page.goto("/library");
   await expect(page.getByTestId("game-card-elevator-saga")).toBeVisible(); // rendered by the client from the API
   const covers = await page.locator("img").evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).naturalWidth));

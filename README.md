@@ -9,7 +9,7 @@
   <a href="https://mainnet.tryownd.site"><img alt="Mainnet: live pilot" src="https://img.shields.io/badge/mainnet-live%20pilot-F2B544?style=flat-square&labelColor=0D0C0A"></a>
   <a href="https://github.com/nervosnetwork/fiber"><img alt="Fiber v0.10.1" src="https://img.shields.io/badge/Fiber-v0.10.1-9D9486?style=flat-square&labelColor=0D0C0A"></a>
   <a href="#ownership-on-chain"><img alt="Licences: Spore on CKB" src="https://img.shields.io/badge/licences-Spore%20on%20CKB-9D9486?style=flat-square&labelColor=0D0C0A"></a>
-  <a href="docs/testing.md"><img alt="Tests: 833 passing" src="https://img.shields.io/badge/tests-833%20passing-9D9486?style=flat-square&labelColor=0D0C0A"></a>
+  <a href="docs/testing.md"><img alt="Tests: 850 passing" src="https://img.shields.io/badge/tests-850%20passing-9D9486?style=flat-square&labelColor=0D0C0A"></a>
   <a href="#for-ai-agents"><img alt="MCP: read-only" src="https://img.shields.io/badge/MCP-read--only-9D9486?style=flat-square&labelColor=0D0C0A"></a>
   <a href="LICENSE"><img alt="Licence: Ownd Community License" src="https://img.shields.io/badge/licence-Ownd_Community-9D9486?style=flat-square&labelColor=0D0C0A"></a>
 </p>
@@ -189,7 +189,7 @@ pnpm verify
 
 ## Quality
 
-833 automated tests (750 unit and integration across twelve packages, 83 Playwright browser tests), `pnpm verify` as the single gate, and live drills on both networks with real Fiber payments: the testnet journey to ownership, a 2-hour soak with network cuts, a watchtower claim after a force close, a cleared-browser restore on both networks, and the first real purchase on mainnet.
+850 automated tests (767 unit and integration across twelve packages, 83 Playwright browser tests), `pnpm verify` as the single gate, and live drills on both networks with real Fiber payments: the testnet journey to ownership, a 2-hour soak with network cuts, a watchtower claim after a force close, a cleared-browser restore on both networks, and the first real purchase on mainnet.
 See [docs/testing.md](docs/testing.md) and [docs/evidence.md](docs/evidence.md).
 
 | Criterion | Where to look |
@@ -200,7 +200,7 @@ See [docs/testing.md](docs/testing.md) and [docs/evidence.md](docs/evidence.md).
 | Technical soundness | Exactly-once minutes, pay-one-ahead, the stall watchdog that keeps browser channels alive through network cuts, the watchtower link guard, and the findings in [docs/evidence.md](docs/evidence.md) |
 | User friendliness | "% owned" instead of a meter, a hard cap at the price, 10 free minutes, a daily budget, a free minute after a crash, money that comes back after a cleared browser |
 | Market viability | Developers keep 90% of every engaged minute instead of fractions of a cent from ads |
-| Documentation quality | This README, [docs/](docs), [SECURITY.md](SECURITY.md), the READMEs of [apps/api](apps/api/README.md), [apps/gamehost](apps/gamehost/README.md), [apps/mcp](apps/mcp/README.md) and [infra/deploy](infra/deploy/README.md), [llms.txt](https://tryownd.site/llms.txt) |
+| Documentation quality | This README, [the review guide](docs/review.md), [docs/](docs), [SECURITY.md](SECURITY.md), the READMEs of [apps/api](apps/api/README.md), [apps/gamehost](apps/gamehost/README.md), [apps/mcp](apps/mcp/README.md) and [infra/deploy](infra/deploy/README.md), [llms.txt](https://tryownd.site/llms.txt) |
 | Practical usefulness | Any HTML5 game uploads as a zip, priced in minutes; the licence is a CKB cell other stores can check |
 | Potential for further development | Live on mainnet with guardrails, play tokens for multiplayer games, and the roadmap below |
 
