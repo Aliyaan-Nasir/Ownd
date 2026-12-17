@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { z } from "zod";
-import { CHAINS, DEMO_RATE, marketRate, OWND_FEE_PPM, RULES, type ChainProfile, type DisplayRate, type NetworkRules } from "@ownd/core";
+import { CHAINS, DEMO_RATE, marketRate, OWND_FEE_PPM, parseOrigins, RULES, type ChainProfile, type DisplayRate, type NetworkRules } from "@ownd/core";
 
 /** Repository root (apps/api/src -> ../../..). */
 export const REPO_ROOT = fileURLToPath(new URL("../../../", import.meta.url));
@@ -36,7 +36,18 @@ const envSchema = z.object({
   PORT: int(43001),
   HOST: z.string().default("127.0.0.1"),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
-  PLAY_ORIGIN: z.string().url().default("http://localhost:43000"),
+  /** The play page's origins, comma-separated, the primary first (the game host reads the same value). */
+  PLAY_ORIGIN: z
+    .string()
+    .default("http://localhost:43000")
+    .transform((v, ctx) => {
+      try {
+        return parseOrigins(v, "");
+      } catch (err) {
+        ctx.addIssue({ code: "custom", message: (err as Error).message });
+        return z.NEVER;
+      }
+    }),
   GAMES_BASE_URL: z.string().url().default("http://games.localhost:43002"),
   GAMES_DIR: z.string().default(join(REPO_ROOT, "var", "games")),
   /** Where phone device-check reports are appended, one JSON object per line. */
@@ -87,7 +98,8 @@ export interface Config {
   port: number;
   host: string;
   logLevel: string;
-  playOrigin: string;
+  /** Not read by any route (the web app proxies `/api`, so there is no CORS); validated so a bad value fails the boot. */
+  playOrigins: string[];
   gamesBaseUrl: string;
   gamesDir: string;
   deviceChecksFile: string;
@@ -139,7 +151,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     if (/testnet/i.test(ckbRpcUrl)) problems.push("CKB_RPC_URL points at testnet");
     if (!e.RATE_LIMIT) problems.push("RATE_LIMIT must stay on");
     if (!e.HUB_MANUAL_ACCEPT) problems.push("HUB_MANUAL_ACCEPT must be on (the API, not the hub, decides whose channel is accepted)");
-    if (!/^https:\/\//.test(e.PLAY_ORIGIN)) problems.push("PLAY_ORIGIN must be https");
+    if (!e.PLAY_ORIGIN.every((o) => o.startsWith("https://"))) problems.push("PLAY_ORIGIN must be https");
     // Ownd never sends CKB to players on mainnet: no treasury key may even be readable by this process.
     if (existsSync(e.TREASURY_KEY_FILE)) problems.push("TREASURY_KEY_FILE must not exist (no sponsor on mainnet)");
     // The watchtower settles players' shares to its own key: without the key nothing would forward them to the player.
@@ -158,7 +170,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     port: e.PORT,
     host: e.HOST,
     logLevel: e.LOG_LEVEL,
-    playOrigin: e.PLAY_ORIGIN,
+    playOrigins: e.PLAY_ORIGIN,
     gamesBaseUrl: e.GAMES_BASE_URL,
     gamesDir: e.GAMES_DIR,
     deviceChecksFile: e.DEVICE_CHECKS_FILE,

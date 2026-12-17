@@ -11,7 +11,7 @@ export const PLAY_ORIGIN = "http://localhost:43000";
 export const GAME_URL = "http://snake.games.localhost:43002/";
 
 export const CONFIG: ShimConfig = {
-  parentOrigin: PLAY_ORIGIN,
+  parentOrigins: [PLAY_ORIGIN],
   proto: SHIM_PROTOCOL,
   version: SHIM_VERSION,
   frameIntervalMs: FRAME_INTERVAL_MS,

@@ -1,5 +1,5 @@
 /**
- * postMessage protocol between the play page (PLAY_ORIGIN) and a game frame (<slug>.GAMES_DOMAIN).
+ * postMessage protocol between the play page (one of the PLAY_ORIGIN origins) and a game frame (<slug>.GAMES_DOMAIN).
  * Both sides check `event.origin` and `proto` before acting; anything else is ignored.
  */
 import { z } from "zod";

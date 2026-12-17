@@ -57,7 +57,7 @@ The same code runs on mainnet as its own deployment, with stricter rules (see [d
 
 - **Every game on its own origin.** Each game is served from `<slug>.games.<domain>`, so games cannot read each other's storage or the player's wallet origin.
 - **Sandboxed frame.** The play page embeds games with `sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"`: no popups, no top-level navigation, no modal dialogs.
-- **Strict headers.** The game host sends `frame-ancestors` limited to the play origin, `Cross-Origin-Embedder-Policy: require-corp`, never sets cookies, and refuses `Service-Worker` registration requests.
+- **Strict headers.** The game host sends `frame-ancestors` limited to the play page's origins (`PLAY_ORIGIN`), `Cross-Origin-Embedder-Policy: require-corp`, never sets cookies, and refuses `Service-Worker` registration requests.
 - **Safe uploads.** Zip processing rejects path traversal, absolute paths, symlinks, more than 10,000 entries, more than 200 MB unpacked, and large entries that compress more than 100 to 1 (zip bombs); the developer portal flags server-side code before upload.
 - **Immutable builds.** Each build is served under `/b/<buildId>/` and a page load stays pinned to its build, so an update never mixes files mid-session.
 - **Pause shim.** Ownd injects its own shim into every page of a build; games talk to the play page by `postMessage` only.

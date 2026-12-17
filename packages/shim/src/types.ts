@@ -1,7 +1,10 @@
 /** Values baked into the shim bundle. Kept free of DOM types so server packages can import @ownd/shim. */
 export interface ShimConfig {
-  /** Exact origin of the play page; the only origin messages are accepted from and posted to. */
-  parentOrigin: string;
+  /**
+   * Exact origins the play page may be served from, the primary first. Messages are accepted only from the
+   * parent window at one of them; the first such message locks the shim to its origin for the life of the page.
+   */
+  parentOrigins: string[];
   /** `SHIM_PROTOCOL` from @ownd/core. */
   proto: string;
   /** `SHIM_VERSION`, sent in `ready`. */
