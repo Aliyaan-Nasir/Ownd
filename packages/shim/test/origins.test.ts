@@ -74,6 +74,15 @@ describe("several play origins", () => {
     expect(h.shim?.paused).toBe(false);
   });
 
+  it("locks on any message from the parent at an allowed origin, even one it cannot parse", () => {
+    start();
+    h.receive({ junk: true }, OLD);
+    h.receive(msg.pause(), NEW);
+    expect(h.shim?.paused).toBe(false);
+    h.receive(msg.pause(), OLD);
+    expect(h.shim?.paused).toBe(true);
+  });
+
   it("locks on the origin the message came from, not the parentOrigin it claims", () => {
     start();
     h.posted.length = 0;
