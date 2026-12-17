@@ -1,11 +1,12 @@
-# Ownd backend on one host. DOMAIN is the host's sslip.io name (e.g. 35-224-0-63.sslip.io).
+# Ownd backend on one host. OWND_DOMAIN is the host's sslip.io name (e.g. 35-224-0-63.sslip.io); OWND_SITE_DOMAIN is the
+# public domain (e.g. tryownd.site) whose api., mcp., api.mainnet. and mcp.mainnet. names point at this host (DNS only).
 {
 	on_demand_tls {
 		ask http://127.0.0.1:43002/tls-allowed
 	}
 }
 
-api.{$OWND_DOMAIN} {
+api.{$OWND_DOMAIN}, api.{$OWND_SITE_DOMAIN:localhost} {
 	encode gzip
 	reverse_proxy 127.0.0.1:43001 {
 		flush_interval -1
@@ -19,7 +20,7 @@ hub.{$OWND_DOMAIN} {
 
 # Read-only MCP server for AI agents: Streamable HTTP at https://mcp.<domain>/mcp. The Host header is rewritten to
 # the upstream's so the server's DNS-rebinding guard (localhost names only) stays on.
-mcp.{$OWND_DOMAIN} {
+mcp.{$OWND_DOMAIN}, mcp.{$OWND_SITE_DOMAIN:localhost} {
 	reverse_proxy 127.0.0.1:43003 {
 		header_up Host {upstream_hostport}
 		flush_interval -1
@@ -37,7 +38,7 @@ games.{$OWND_DOMAIN}, *.games.{$OWND_DOMAIN} {
 
 # Mainnet: its own API, hub, MCP server and game host under main.<domain>. The game host's TLS ask hook above
 # consults the mainnet game host (TLS_ASK_ALSO) for these names.
-api.main.{$OWND_DOMAIN} {
+api.main.{$OWND_DOMAIN}, api.mainnet.{$OWND_SITE_DOMAIN:localhost} {
 	encode gzip
 	reverse_proxy 127.0.0.1:43005 {
 		flush_interval -1
@@ -48,7 +49,7 @@ hub.main.{$OWND_DOMAIN} {
 	reverse_proxy 127.0.0.1:43015
 }
 
-mcp.main.{$OWND_DOMAIN} {
+mcp.main.{$OWND_DOMAIN}, mcp.mainnet.{$OWND_SITE_DOMAIN:localhost} {
 	reverse_proxy 127.0.0.1:43007 {
 		header_up Host {upstream_hostport}
 		flush_interval -1
