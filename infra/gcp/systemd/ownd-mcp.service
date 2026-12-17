@@ -5,7 +5,9 @@ After=network-online.target ownd-api.service
 [Service]
 User=ownd
 WorkingDirectory=/opt/ownd/apps/mcp
-# Optional overrides (OWND_API_URL, OWND_SITE_URL, OWND_MCP_ALLOWED_HOSTS, CKB_RPC_URL); defaults suit this host.
+# The testnet API on this host, read directly rather than through its public name.
+Environment=OWND_API_URL=http://127.0.0.1:43001
+# Optional overrides (OWND_API_URL, OWND_SITE_URL, OWND_MCP_ALLOWED_HOSTS, CKB_RPC_URL); the file wins over the line above.
 EnvironmentFile=-/etc/ownd/mcp.env
 ExecStart=/usr/local/bin/node --no-deprecation --import tsx src/main.ts --http
 Restart=on-failure

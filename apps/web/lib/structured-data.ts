@@ -65,7 +65,8 @@ export function gameJsonLd(g: GamePublic): Json {
     ...(g.coverUrl ? { image: new URL(g.coverUrl, `${SITE_URL}/`).toString() } : {}),
     author: { "@type": "Person", name: g.authorCredit },
     publisher: { "@type": "Organization", name: g.developerName },
-    license: `https://spdx.org/licenses/${encodeURIComponent(g.licenceSpdx)}.html`,
+    // The developer's licence identifier as given (an SPDX id for the bundled games); uploads are not checked against SPDX.
+    license: g.licenceSpdx,
     ...(g.sourceUrl ? { isBasedOn: g.sourceUrl } : {}),
     gamePlatform: "Web browser",
     applicationCategory: "Game",

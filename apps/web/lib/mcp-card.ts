@@ -1,7 +1,7 @@
 /**
  * What /.well-known/mcp.json says about Ownd's MCP server: where it is, how to connect and what it offers.
- * The MCP SDK documents no discovery file, so this is a plain description; its endpoint entry follows the MCP
- * registry's `remotes` shape. A test keeps the tool list in step with apps/mcp/src/server.ts.
+ * The MCP SDK documents no discovery file, so this is a plain description. A test keeps the tool list in step with
+ * apps/mcp/src/server.ts.
  */
 import { CHAIN, NETWORK } from "./env";
 import { MCP_URL, REPO_URL, SITE_URL } from "./site";

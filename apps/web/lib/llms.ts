@@ -1,9 +1,9 @@
 /** The text served at /llms.txt and /llms-full.txt (https://llmstxt.org), built from live game data. */
 import type { GamePublic } from "@ownd/core";
 import { CHAIN, explorerTxUrl, IS_MAINNET, NETWORK, NETWORK_RULES, OTHER_NETWORK_URL, rateNote } from "./env";
-import { API_URL, centsPerMinute, dollars, MCP_URL, REPO_URL, SITE_URL, TAGLINE } from "./site";
+import { API_URL, centsPerMinute, dollars, HOSTED, MCP_URL, REPO_URL, SITE_URL, TAGLINE } from "./site";
 
-/** A licence minted by a player's own key on each network, recorded in docs/evidence.md; both verify 11 of 11 checks. */
+/** A licence minted by a player's own key on each network (docs/evidence.md and the README); both verify 11 of 11 checks. */
 export const EXAMPLE_LICENCE_TX = {
   testnet: "0xb6d8b2c580d6f30c266f1f8bdc35c48f5bf608295b674effd663cd98547e885d",
   mainnet: "0xa652ea7a82ec5548c4be17df9b795e2b172b1fb936d7aa9067f7929b18e96724",
@@ -17,6 +17,9 @@ function gameLine(g: GamePublic): string {
 
 export function llmsTxt(games: GamePublic[]): string {
   const licenceTx = EXAMPLE_LICENCE_TX[NETWORK];
+  // The other network's MCP server, when the network switch leads to Ownd's own deployment of it.
+  const other = HOSTED[IS_MAINNET ? "testnet" : "mainnet"];
+  const otherMcp = OTHER_NETWORK_URL === other.site ? other.mcp : null;
   return `# Ownd
 
 > ${TAGLINE} Ownd is a play page and small store for short indie web games on the Fiber Network (${CHAIN.label}): the first 10 minutes are free, then the page pays a few cents for each minute of real play from a wallet inside the page, and when the payments reach the game's price the player's own key mints an ownership licence (a Spore) on CKB.
@@ -32,7 +35,7 @@ ${games.length ? games.map(gameLine).join("\n") : `- [Library](${SITE_URL}/libra
 ## For AI agents
 
 - [MCP server](${MCP_URL}): Streamable HTTP Model Context Protocol server for ${CHAIN.label}, stateless, no authentication, read-only tools: list_games, get_game, ownership_cost, game_dashboard, verify_licence, network_status.
-- [MCP server description](${SITE_URL}/.well-known/mcp.json): the endpoint, transport, tools and network as JSON.
+- [MCP server description](${SITE_URL}/.well-known/mcp.json): the endpoint, transport, tools and network as JSON.${otherMcp ? `\n- [MCP server for ${IS_MAINNET ? "CKB testnet" : "CKB mainnet"}](${otherMcp}): the same tools on the other network.` : ""}
 - [OpenAPI 3.1](${SITE_URL}/openapi.json): the public read-only API routes and their response shapes.
 - [Full explanation](${SITE_URL}/llms-full.txt): how payments, ownership, licences and the developer split work, in one file.
 - [Public API: games](${API_URL}/api/games): JSON list of live games with prices in shannons (1 CKB = 100,000,000 shannons).

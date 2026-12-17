@@ -111,7 +111,7 @@ describe("JSON-LD", () => {
       "@type": "VideoGame",
       name: "Elevator Saga",
       author: { "@type": "Person", name: "Magnus Wolffelt" },
-      license: "https://spdx.org/licenses/MIT.html",
+      license: "MIT",
       image: `${SITE_URL}/covers/elevator-saga.png`,
       offers: { price: "300", priceCurrency: "CKB", url: `${SITE_URL}/play/elevator-saga` },
     });

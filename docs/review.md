@@ -1,7 +1,7 @@
 # Review Ownd in 10 minutes
 
 A guide for reviewers and AI agents: what to try, what to read, how to run the tests and how to check the on-chain claims yourself.
-Commands run from the repository root unless they change directory, and every transaction hash is a full hash recorded in [evidence.md](evidence.md).
+Commands run from the repository root unless they change directory, and every transaction hash below is a full hash from [evidence.md](evidence.md) or the [README](../README.md#ownership-on-chain).
 
 ## 1. Try it (no setup)
 
