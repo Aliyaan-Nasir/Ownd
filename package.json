@@ -1,7 +1,7 @@
 {
   "name": "ownd",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "packageManager": "pnpm@10.7.0",
   "engines": {

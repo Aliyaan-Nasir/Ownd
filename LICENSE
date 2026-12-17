@@ -1,21 +1,27 @@
-MIT License
+Ownd Community License 1.0
 
 Copyright (c) 2026 Aliyaan Nasir
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This license covers Ownd's own code and documentation in this repository (the "Software").
+Third-party components keep their own licences: the bundled games under games/ (each with its own LICENSE file) and every dependency.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Use, run and study.
+   Anyone may download, install, run, study and modify the Software, for any lawful purpose, including running Ownd itself (a copy of this project as published, with or without changes, under its own name or yours) and contributing back to it.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Share.
+   You may share copies of the Software, changed or not, as long as each copy keeps this license and the copyright notice above, says clearly what you changed, and is shared under this same license.
+
+3. Integration needs permission.
+   You may not incorporate the Software, or any substantial part of it, into a different product, service, library or project (for example by copying its code, packages or designs into your own codebase, or by building another product on top of it) without prior written permission from the copyright holder.
+   To ask, open an issue at https://github.com/Aliyaan-Nasir/Ownd or contact the copyright holder there.
+   Permission is not unreasonably withheld for community, educational and open projects.
+
+4. Contributions.
+   By contributing to this repository you license your contribution under this license, and you agree that the copyright holder may also license it under other terms.
+
+5. Termination.
+   Your rights under this license end automatically if you break its terms.
+   They are restored if you stop the breach within 30 days of becoming aware of it.
+
+6. No warranty.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

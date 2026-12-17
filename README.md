@@ -11,7 +11,7 @@
   <a href="#ownership-on-chain"><img alt="Licences: Spore on CKB" src="https://img.shields.io/badge/licences-Spore%20on%20CKB-9D9486?style=flat-square&labelColor=0D0C0A"></a>
   <a href="docs/testing.md"><img alt="Tests: 833 passing" src="https://img.shields.io/badge/tests-833%20passing-9D9486?style=flat-square&labelColor=0D0C0A"></a>
   <a href="#for-ai-agents"><img alt="MCP: read-only" src="https://img.shields.io/badge/MCP-read--only-9D9486?style=flat-square&labelColor=0D0C0A"></a>
-  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-9D9486?style=flat-square&labelColor=0D0C0A"></a>
+  <a href="LICENSE"><img alt="Licence: Ownd Community License" src="https://img.shields.io/badge/licence-Ownd_Community-9D9486?style=flat-square&labelColor=0D0C0A"></a>
 </p>
 
 <p align="center">
@@ -224,5 +224,7 @@ Also: `packages/fiber` (typed fnn JSON-RPC client), `packages/shim` and `package
 
 ## Licence
 
-Ownd's own code is released under the [MIT License](LICENSE).
+Ownd's own code is source-available under the [Ownd Community License 1.0](LICENSE).
+Anyone may run, study, change and share Ownd itself, and contribute back to it.
+Building any part of it into a different product or project needs written permission first: open an issue to ask.
 Bundled games and libraries in `games/` are not covered by it: they keep their own licences, listed in each folder.

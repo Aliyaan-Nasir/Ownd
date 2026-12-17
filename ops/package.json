@@ -1,7 +1,7 @@
 {
   "name": "@ownd/ops",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "dependencies": {
     "@ckb-ccc/core": "1.24.0",
