@@ -1,13 +1,16 @@
 import { fileURLToPath } from "node:url";
-import { assertOrigin } from "@ownd/shim";
+import { parseOrigins } from "@ownd/core";
 
 export interface GamehostConfig {
   /** Root of extracted builds: `<gamesDir>/<slug>/<buildId>/`. */
   gamesDir: string;
   /** Base URL of the games domain; each game is served from `<slug>.<host of this URL>`. */
   gamesBaseUrl: string;
-  /** Origin of the play page: the only page allowed to frame games and the only origin the shim talks to. */
-  playOrigin: string;
+  /**
+   * Origins of the play page (`PLAY_ORIGIN`, comma-separated, the primary first): the only pages allowed to
+   * frame games and the only origins the shim talks to.
+   */
+  playOrigins: string[];
   port: number;
   host: string;
   /**
@@ -27,7 +30,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   return {
     gamesDir: env.GAMES_DIR ?? `${REPO_ROOT}var/games`,
     gamesBaseUrl,
-    playOrigin: assertOrigin(env.PLAY_ORIGIN ?? "http://localhost:43000"),
+    playOrigins: parseOrigins(env.PLAY_ORIGIN ?? "http://localhost:43000"),
     port,
     host: env.HOST ?? "127.0.0.1",
     tlsAskAlso: (env.TLS_ASK_ALSO ?? "")

@@ -316,14 +316,27 @@ export function installShim(window: Window & typeof globalThis, config: ShimConf
   }
 
   // ---------------------------------------------------------------- messaging
+  // The play page may be served from any of the allowed origins. Until the parent has spoken, every message is
+  // posted once per allowed origin: the browser delivers only the copy whose target matches the parent's origin.
+  // The parent's first accepted message locks the shim to that origin for the life of the page.
+  const origins: readonly string[] = config.parentOrigins.slice();
+  let lockedOrigin: string | null = null;
   const post = (msg: GameToParent) => {
     const parent = win.parent;
     if (!parent || parent === win) return; // not framed: nobody to tell
-    try {
-      parent.postMessage(msg, config.parentOrigin);
-    } catch {
-      // A detached parent must never break the game.
+    const targets = lockedOrigin === null ? origins : [lockedOrigin];
+    // Indexed loops: a game may patch Array.prototype, and that must not change where messages go.
+    for (let i = 0; i < targets.length; i++) {
+      try {
+        parent.postMessage(msg, targets[i]!);
+      } catch {
+        // A detached parent must never break the game.
+      }
     }
+  };
+  const isAllowedOrigin = (origin: string) => {
+    for (let i = 0; i < origins.length; i++) if (origins[i] === origin) return true;
+    return false;
   };
   const proto = config.proto as GameToParent["proto"];
 
@@ -592,7 +605,11 @@ export function installShim(window: Window & typeof globalThis, config: ShimConf
 
   win.addEventListener("message", (event) => {
     const e = event as MessageEvent;
-    if (e.origin !== config.parentOrigin || e.source !== win.parent || win.parent === win) return;
+    if (e.source !== win.parent || win.parent === win) return;
+    if (lockedOrigin === null) {
+      if (!isAllowedOrigin(e.origin)) return;
+      lockedOrigin = e.origin;
+    } else if (e.origin !== lockedOrigin) return;
     const msg = parseParentMessage(e.data, config.proto);
     if (!msg) return;
     if (msg.type === "pause") pause(msg.reason);

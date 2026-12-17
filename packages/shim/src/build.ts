@@ -1,33 +1,35 @@
 import { fileURLToPath } from "node:url";
-import { FRAME_INTERVAL_MS, INPUT_THROTTLE_MS, SHIM_PROTOCOL } from "@ownd/core";
+import { FRAME_INTERVAL_MS, INPUT_THROTTLE_MS, SHIM_PROTOCOL, assertOrigin } from "@ownd/core";
 import type { ShimConfig } from "./types";
 import { SHIM_VERSION } from "./version";
 
+export { assertOrigin };
+
 export interface BuildShimOptions {
-  /** Exact origin of the play page, e.g. `http://localhost:43000`; baked into the script. */
-  parentOrigin: string;
+  /**
+   * Exact origins of the play page, e.g. `["https://play.example", "https://old.example"]`, the primary first;
+   * baked into the script. Not empty, no repeats.
+   */
+  parentOrigins: readonly string[];
   /** Defaults to true; tests may turn it off to read the output. */
   minify?: boolean;
 }
 
-/** Returns `origin` if it is exactly a serialized http(s) origin, otherwise throws. */
-export function assertOrigin(origin: string): string {
-  let parsed: URL;
-  try {
-    parsed = new URL(origin);
-  } catch {
-    throw new Error(`parentOrigin is not a URL: ${origin}`);
+function checkOrigins(origins: readonly string[]): string[] {
+  if (origins.length === 0) throw new Error("parentOrigins must name at least one origin");
+  const out: string[] = [];
+  for (const origin of origins) {
+    assertOrigin(origin);
+    if (out.includes(origin)) throw new Error(`parentOrigins lists ${origin} twice`);
+    out.push(origin);
   }
-  if ((parsed.protocol !== "http:" && parsed.protocol !== "https:") || parsed.origin !== origin) {
-    throw new Error(`parentOrigin must be an exact http(s) origin such as https://play.example, got ${origin}`);
-  }
-  return origin;
+  return out;
 }
 
-/** Bundles the shim into one IIFE string with the parent origin and protocol constants baked in. */
+/** Bundles the shim into one IIFE string with the parent origins and protocol constants baked in. */
 export async function buildShim(opts: BuildShimOptions): Promise<string> {
   const config: ShimConfig = {
-    parentOrigin: assertOrigin(opts.parentOrigin),
+    parentOrigins: checkOrigins(opts.parentOrigins),
     proto: SHIM_PROTOCOL,
     version: SHIM_VERSION,
     frameIntervalMs: FRAME_INTERVAL_MS,

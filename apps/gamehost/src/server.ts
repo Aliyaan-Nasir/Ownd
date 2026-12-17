@@ -43,7 +43,7 @@ export async function buildServer(config: GamehostConfig, opts: ServerOptions = 
   const securityHeaders: Record<string, string> = {
     "cross-origin-embedder-policy": "require-corp",
     "cross-origin-resource-policy": "cross-origin",
-    "content-security-policy": `frame-ancestors ${config.playOrigin}`,
+    "content-security-policy": `frame-ancestors ${config.playOrigins.join(" ")}`,
     "x-content-type-options": "nosniff",
     "referrer-policy": "no-referrer",
   };
@@ -54,7 +54,7 @@ export async function buildServer(config: GamehostConfig, opts: ServerOptions = 
   };
 
   // Built once at startup so a broken shim fails the boot, not a player's game.
-  const shim = await buildShim({ parentOrigin: config.playOrigin });
+  const shim = await buildShim({ parentOrigins: config.playOrigins });
   const shimEtag = `"shim-${SHIM_VERSION}-${createHash("sha256").update(shim).digest("hex").slice(0, 16)}"`;
   const builds = new CurrentBuilds(config.gamesDir);
 

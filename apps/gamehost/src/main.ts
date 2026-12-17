@@ -10,4 +10,4 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 }
 
 await app.listen({ port: config.port, host: config.host });
-app.log.info({ gamesDir: config.gamesDir, gamesBaseUrl: config.gamesBaseUrl, playOrigin: config.playOrigin }, "gamehost ready");
+app.log.info({ gamesDir: config.gamesDir, gamesBaseUrl: config.gamesBaseUrl, playOrigins: config.playOrigins }, "gamehost ready");

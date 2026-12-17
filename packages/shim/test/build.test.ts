@@ -8,7 +8,7 @@ let code: string;
 let h: Harness | undefined;
 
 beforeAll(async () => {
-  code = await buildShim({ parentOrigin: PARENT });
+  code = await buildShim({ parentOrigins: [PARENT] });
 });
 afterEach(async () => {
   await h?.close();
@@ -27,8 +27,11 @@ describe("buildShim", () => {
 
   it("rejects anything that is not an exact http(s) origin", async () => {
     for (const bad of ["localhost:43000", "http://localhost:43000/", "http://localhost:43000/play", "javascript:alert(1)", "file:///x", "*"]) {
-      await expect(buildShim({ parentOrigin: bad })).rejects.toThrow(/origin/i);
+      await expect(buildShim({ parentOrigins: [bad] })).rejects.toThrow(/origin/i);
+      await expect(buildShim({ parentOrigins: [PARENT, bad] })).rejects.toThrow(/origin/i);
     }
+    await expect(buildShim({ parentOrigins: [] })).rejects.toThrow(/at least one origin/);
+    await expect(buildShim({ parentOrigins: [PARENT, PARENT] })).rejects.toThrow(/twice/);
   });
 
   it("runs in a page and talks only to the baked origin", () => {
@@ -49,5 +52,27 @@ describe("buildShim", () => {
     h.clock.run(16);
     expect(ran).toBe(true);
     expect(typeof (h.win as unknown as { ownd: { onPause: (f: () => void) => void } }).ownd.onPause(cb)).toBe("function");
+  });
+
+  it("bakes every allowed origin and locks to the parent's once it speaks", async () => {
+    const OLD = "https://old.ownd.test";
+    const both = await buildShim({ parentOrigins: [PARENT, OLD] });
+    expect(both).toContain(JSON.stringify(PARENT));
+    expect(both).toContain(JSON.stringify(OLD));
+    expect(both.length).toBeLessThan(16_000);
+    h = createHarness({ install: false });
+    (new Function("window", both) as (w: unknown) => void)(h.win);
+    h.win.dispatchEvent(new h.win.Event("load"));
+    const ready = { proto: SHIM_PROTOCOL, type: "ready", shim: SHIM_VERSION };
+    expect(h.posted).toEqual([
+      { msg: ready, targetOrigin: PARENT },
+      { msg: ready, targetOrigin: OLD },
+    ]);
+    h.posted.length = 0;
+    h.receive(msg.hello(), "https://evil.ownd.test");
+    expect(h.posted).toEqual([]);
+    h.receive(msg.hello(), OLD);
+    h.receive(msg.hello(), PARENT); // locked to OLD: ignored
+    expect(h.posted).toEqual([{ msg: ready, targetOrigin: OLD }]);
   });
 });

@@ -25,7 +25,8 @@ Seeded games take the status written in the seed file (the pilot games are `live
 Every variable is documented with its default in `.env.example`.
 
 - `PORT`, `HOST`: listener, `127.0.0.1:43001` by default.
-- `PLAY_ORIGIN`: the web app's origin; there is no CORS because the web app proxies `/api`.
+- `PLAY_ORIGIN`: the web app's origins, comma-separated, the primary first (the same value as the game host's); every entry must be https on mainnet.
+  It is only validated here: there is no CORS because the web app proxies `/api`.
 - `GAMES_BASE_URL`: base for per-game origins, so `cube-composer` lives at `http://cube-composer.games.localhost:43002`.
 - `GAMES_DIR`: where builds are unpacked for the game host.
 - `DATABASE_URL`: `pglite://<dir>`, `memory:` or `postgres://...`.

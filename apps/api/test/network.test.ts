@@ -43,6 +43,15 @@ describe("config fails closed on mainnet", () => {
     expect(loadConfig({ ...MAINNET_ENV, CHANNEL_RECOVERY: "off" }).channelRecovery).toBe(false);
   });
 
+  it("reads PLAY_ORIGIN as the same comma-separated list as the game host, every entry https on mainnet", () => {
+    expect(loadConfig({}).playOrigins).toEqual(["http://localhost:43000"]);
+    const list = "https://mainnet.tryownd.site,https://ownd-mainnet.vercel.app";
+    expect(loadConfig({ ...MAINNET_ENV, PLAY_ORIGIN: list }).playOrigins).toEqual(["https://mainnet.tryownd.site", "https://ownd-mainnet.vercel.app"]);
+    expect(() => loadConfig({ ...MAINNET_ENV, PLAY_ORIGIN: "https://mainnet.tryownd.site,http://localhost:43000" })).toThrow(/PLAY_ORIGIN must be https/);
+    expect(() => loadConfig({ PLAY_ORIGIN: "https://tryownd.site,https://ownd-rose.vercel.app/" })).toThrow(/invalid environment: PLAY_ORIGIN: origin must be an exact/);
+    expect(() => loadConfig({ PLAY_ORIGIN: "https://tryownd.site," })).toThrow(/invalid environment: PLAY_ORIGIN: empty entry/);
+  });
+
   it("accepts a mainnet configuration and derives its network, rules and market rate", () => {
     const c = loadConfig(MAINNET_ENV);
     expect(c.network.id).toBe("mainnet");

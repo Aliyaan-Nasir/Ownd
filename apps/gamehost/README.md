@@ -15,11 +15,16 @@ pnpm --filter @ownd/gamehost typecheck
 |---|---|
 | `GAMES_DIR` | `<repo>/var/games` |
 | `GAMES_BASE_URL` | `http://games.localhost:43002` |
-| `PLAY_ORIGIN` | `http://localhost:43000` |
+| `PLAY_ORIGIN` | `http://localhost:43000` (one origin, or a comma-separated list) |
 | `PORT` | `43002` |
 | `HOST` | `127.0.0.1` |
 
 Browsers resolve every `*.localhost` name to loopback, so no hosts file is needed locally.
+
+`PLAY_ORIGIN` names the play page's origins, the primary first, as exact origins with no path and no trailing slash, such as `https://tryownd.site,https://ownd-rose.vercel.app`.
+List an old address beside a new one while players still use it: a wallet's passkey is bound to the origin it was made on.
+An empty, malformed or repeated entry stops the boot.
+The API reads the same value, so both env files can carry the same line.
 
 ## What it serves
 
@@ -27,7 +32,9 @@ Browsers resolve every `*.localhost` name to loopback, so no hosts file is neede
 - A game's files are served under `/b/<buildId>/`, mapped into `<GAMES_DIR>/<slug>/<buildId>/`.
 - Every other path on a game origin answers `302` to the same path and query under the current build, which `current.json` names (written by `activateBuild` in `@ownd/builds`).
   So the play page frames `/`, lands on `/b/<current>/`, and every relative URL in the page stays inside that build.
-- `/__ownd/shim.js` on any game origin is the pause shim, bundled once at startup with `PLAY_ORIGIN` baked in.
+- `/__ownd/shim.js` on any game origin is the pause shim, bundled once at startup with the `PLAY_ORIGIN` list baked in.
+  It accepts messages only from its parent window at a listed origin, and the parent's first accepted message locks it to that origin for the life of the page.
+  Until then it posts each message once per listed origin, and the browser delivers only the copy addressed to the parent's real origin (it may log a console warning for each other copy).
   Builds reference it by that absolute path, outside any `/b/` prefix.
 - Unknown slugs, games with no active build, build ids that are not servable and missing files get 404; paths with dot segments, empty segments, backslashes or bad escapes get 400.
 
@@ -44,7 +51,7 @@ A segment after `/b/` that is not a build id is an ordinary path (a game may hav
 
 ## Headers
 
-Every response carries `Cross-Origin-Embedder-Policy: require-corp`, `Cross-Origin-Resource-Policy: cross-origin`, `Content-Security-Policy: frame-ancestors <PLAY_ORIGIN>`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
+Every response carries `Cross-Origin-Embedder-Policy: require-corp`, `Cross-Origin-Resource-Policy: cross-origin`, `Content-Security-Policy: frame-ancestors <every PLAY_ORIGIN entry>`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
 Files under `/b/` are sent with `Cache-Control: public, max-age=31536000, immutable` and an ETag that names the build; redirects to the current build are `no-store`, and the shim is `no-cache`.
 Unity-style precompressed files (`x.wasm.br`, `x.data.gz`, `x.svgz`) are sent with the inner file's type, `Content-Encoding` and `Vary: Accept-Encoding`.
 They are never decoded on the server: a client that does not accept the coding gets `406`.

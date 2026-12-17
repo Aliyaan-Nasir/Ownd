@@ -124,11 +124,28 @@ describe("config", () => {
     const c = loadConfig({});
     expect(c.gamesDir.endsWith("/var/games")).toBe(true);
     expect(c.gamesBaseUrl).toBe("http://games.localhost:43002");
-    expect(c.playOrigin).toBe("http://localhost:43000");
+    expect(c.playOrigins).toEqual(["http://localhost:43000"]);
     expect(c.port).toBe(43002);
     expect(c.host).toBe("127.0.0.1");
     expect(() => loadConfig({ PLAY_ORIGIN: "http://localhost:43000/" })).toThrow();
     expect(() => loadConfig({ PORT: "http" })).toThrow();
+  });
+
+  it("reads PLAY_ORIGIN as one origin or a comma-separated list, the primary first", () => {
+    expect(loadConfig({ PLAY_ORIGIN: "https://tryownd.site" }).playOrigins).toEqual(["https://tryownd.site"]);
+    expect(loadConfig({ PLAY_ORIGIN: "https://tryownd.site, https://ownd-rose.vercel.app" }).playOrigins).toEqual([
+      "https://tryownd.site",
+      "https://ownd-rose.vercel.app",
+    ]);
+  });
+
+  it("refuses a PLAY_ORIGIN list with a bad, empty or repeated entry", () => {
+    expect(() => loadConfig({ PLAY_ORIGIN: "" })).toThrow(/PLAY_ORIGIN: empty entry/);
+    expect(() => loadConfig({ PLAY_ORIGIN: "https://tryownd.site," })).toThrow(/PLAY_ORIGIN: empty entry/);
+    expect(() => loadConfig({ PLAY_ORIGIN: "https://tryownd.site,https://ownd-rose.vercel.app/" })).toThrow(/PLAY_ORIGIN: origin must be an exact/);
+    expect(() => loadConfig({ PLAY_ORIGIN: "https://tryownd.site,ownd-rose.vercel.app" })).toThrow(/PLAY_ORIGIN: origin/);
+    expect(() => loadConfig({ PLAY_ORIGIN: "https://tryownd.site;https://ownd-rose.vercel.app" })).toThrow(/PLAY_ORIGIN: origin/);
+    expect(() => loadConfig({ PLAY_ORIGIN: "https://tryownd.site,https://tryownd.site" })).toThrow(/is listed twice/);
   });
 });
 
@@ -436,11 +453,23 @@ describe("shim and health", () => {
   });
 
   it("bakes a configured play origin", async () => {
-    const other = await buildServer({ ...config, playOrigin: "https://play.ownd.test" });
+    const other = await buildServer({ ...config, playOrigins: ["https://play.ownd.test"] });
     const res = await other.inject({ method: "GET", url: SHIM_PATH, headers: { host: GAME } });
     expect(res.body).toContain('"https://play.ownd.test"');
     expect(res.body).not.toContain(PLAY_ORIGIN);
     expect(res.headers["content-security-policy"]).toBe("frame-ancestors https://play.ownd.test");
+    await other.close();
+  });
+
+  it("lets every configured play origin frame games and bakes them all into the shim", async () => {
+    const origins = ["https://tryownd.site", "https://ownd-rose.vercel.app"];
+    const other = await buildServer({ ...config, playOrigins: origins });
+    const shim = await other.inject({ method: "GET", url: SHIM_PATH, headers: { host: GAME } });
+    for (const o of origins) expect(shim.body).toContain(JSON.stringify(o));
+    expect(shim.body).not.toContain(PLAY_ORIGIN);
+    for (const res of [shim, await other.inject({ method: "GET", url: `${B}/`, headers: { host: GAME } }), await other.inject({ method: "GET", url: "/nope", headers: { host: "nobody.games.localhost:43002" } })]) {
+      expect(res.headers["content-security-policy"]).toBe("frame-ancestors https://tryownd.site https://ownd-rose.vercel.app");
+    }
     await other.close();
   });
 
