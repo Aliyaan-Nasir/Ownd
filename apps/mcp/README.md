@@ -10,7 +10,7 @@ It is built on the official TypeScript MCP SDK, v2 (`@modelcontextprotocol/serve
 
 | Tool | Input | What it returns |
 |---|---|---|
-| `list_games` | none | Every live game: price in dollars, CKB and shannons; average charge per paid minute; free minutes; minutes to own; author, developer, code licence and source; play URL (`https://ownd-rose.vercel.app/play/<slug>`) and game page URL (`https://ownd-rose.vercel.app/g/<slug>`). |
+| `list_games` | none | Every live game: price in dollars, CKB and shannons; average charge per paid minute; free minutes; minutes to own; author, developer, code licence and source; play URL (`https://tryownd.site/play/<slug>`) and game page URL (`https://tryownd.site/g/<slug>`). |
 | `get_game` | `slug` | The same for one game, plus a plain explanation of what owning it costs from zero minutes. |
 | `ownership_cost` | `slug`, `minutesAlreadyPlayed` (whole minutes, default 0) | Percent owned, free minutes left, minutes and paid minutes left, what is paid so far, what is left to pay (split into the developer's share and Ownd's fee) and the next minute's exact charge. Computed with the pricing functions in `@ownd/core`, exact to the shannon. It is a calculation from the minutes you give, not a lookup of a real player. |
 | `game_dashboard` | `slug` | The public dashboard of a live pilot game: minutes, players, paying players, revenue, Ownd's fee, revenue per 1,000 minutes against an ads baseline, drop-off by minute, levels, the A/B funnel and recent payment hashes. |
@@ -27,16 +27,16 @@ Errors (unknown slug, API down, RPC timeout) come back as tool errors with a sen
 
 ## Use the hosted server
 
-Streamable HTTP endpoint: `https://mcp.35-224-0-63.sslip.io/mcp` (stateless, no authentication).
-The mainnet deployment has its own server at `https://mcp.main.35-224-0-63.sslip.io/mcp` (`OWND_NETWORK=mainnet`): the same tools, reporting mainnet games, real-CKB prices at the deployment's rate, and mainnet licences.
+Streamable HTTP endpoint: `https://mcp.tryownd.site/mcp` (stateless, no authentication).
+The mainnet deployment has its own server at `https://mcp.mainnet.tryownd.site/mcp` (`OWND_NETWORK=mainnet`): the same tools, reporting mainnet games, real-CKB prices at the deployment's rate, and mainnet licences.
 
 Claude Code:
 
 ```bash
-claude mcp add --transport http ownd https://mcp.35-224-0-63.sslip.io/mcp
+claude mcp add --transport http ownd https://mcp.tryownd.site/mcp
 ```
 
-Claude Desktop or claude.ai: open Settings, then Connectors, choose "Add custom connector" and paste `https://mcp.35-224-0-63.sslip.io/mcp`.
+Claude Desktop or claude.ai: open Settings, then Connectors, choose "Add custom connector" and paste `https://mcp.tryownd.site/mcp`.
 To configure it in `claude_desktop_config.json` instead, bridge it through `mcp-remote`:
 
 ```json
@@ -44,7 +44,7 @@ To configure it in `claude_desktop_config.json` instead, bridge it through `mcp-
   "mcpServers": {
     "ownd": {
       "command": "npx",
-      "args": ["-y", "mcp-remote@0.18.3", "https://mcp.35-224-0-63.sslip.io/mcp"]
+      "args": ["-y", "mcp-remote@0.18.3", "https://mcp.tryownd.site/mcp"]
     }
   }
 }
@@ -56,7 +56,7 @@ Cursor (`~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project):
 {
   "mcpServers": {
     "ownd": {
-      "url": "https://mcp.35-224-0-63.sslip.io/mcp"
+      "url": "https://mcp.tryownd.site/mcp"
     }
   }
 }
@@ -116,8 +116,8 @@ Behind Caddy (`infra/gcp/Caddyfile`, site `mcp.<domain>`) the proxy rewrites Hos
 
 | Variable | Default |
 |---|---|
-| `OWND_API_URL` | `https://api.35-224-0-63.sslip.io` |
-| `OWND_SITE_URL` | `https://ownd-rose.vercel.app` |
+| `OWND_API_URL` | `https://api.tryownd.site` (mainnet: `https://api.mainnet.tryownd.site`) |
+| `OWND_SITE_URL` | `https://tryownd.site` (mainnet: `https://mainnet.tryownd.site`) |
 | `OWND_MCP_HOST`, `OWND_MCP_PORT` | `127.0.0.1`, `43003` |
 | `OWND_MCP_ALLOWED_HOSTS` | none (comma-separated extra Host names) |
 | `OWND_API_TIMEOUT_MS` | `10000` per API request |

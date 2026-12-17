@@ -19,7 +19,17 @@ export const metadata: Metadata = {
   applicationName: "Ownd",
   openGraph: { type: "website", siteName: "Ownd", title: "Ownd - Play first. Own it as you play.", description: TAGLINE, url: SITE_URL },
   twitter: { card: "summary_large_image", title: "Ownd - Play first. Own it as you play.", description: TAGLINE },
-  alternates: { types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] } },
+  // For agents: the llms.txt files, the public API's OpenAPI description and the MCP server's description.
+  alternates: {
+    types: {
+      "text/plain": [
+        { url: "/llms.txt", title: "llms.txt" },
+        { url: "/llms-full.txt", title: "llms-full.txt" },
+      ],
+      "application/vnd.oai.openapi+json": [{ url: "/openapi.json", title: "Ownd public API (OpenAPI 3.1)" }],
+      "application/json": [{ url: "/.well-known/mcp.json", title: "Ownd MCP server" }],
+    },
+  },
 };
 
 export const viewport: Viewport = {

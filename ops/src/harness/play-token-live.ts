@@ -7,8 +7,8 @@
 import { chromium } from "playwright";
 import { verifyPlayToken } from "@ownd/play-token";
 
-const BASE = (process.argv[2] ?? "https://ownd-rose.vercel.app").replace(/\/$/, "");
-const API = (process.argv[3] ?? "https://api.35-224-0-63.sslip.io").replace(/\/$/, "");
+const BASE = (process.argv[2] ?? "https://tryownd.site").replace(/\/$/, "");
+const API = (process.argv[3] ?? "https://api.tryownd.site").replace(/\/$/, "");
 const SLUG = process.argv[4] ?? "cube-composer";
 
 const key = (await (await fetch(`${API}/api/play-token/key`)).json()) as { publicKey: string; net: string; ttlMs: number };

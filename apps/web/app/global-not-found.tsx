@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { connection } from "next/server";
 import { NotFoundView } from "../components/site/NotFoundView";
+import { SITE_URL } from "../lib/site";
 import "./tokens.css";
 import "./globals.css";
 
@@ -13,6 +14,8 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap", preload: false });
 
 export const metadata: Metadata = {
+  // Outside the root layout, so it needs its own base for the site's Open Graph image.
+  metadataBase: new URL(SITE_URL),
   title: "Page not found - Ownd",
   robots: { index: false, follow: true },
 };

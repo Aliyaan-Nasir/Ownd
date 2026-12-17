@@ -92,5 +92,5 @@ The same code runs on mainnet as its own deployment, with stricter rules (see [d
 
 ## How it is tested
 
-Ownd is tested at every layer: 850 automated tests (767 unit and integration, 83 in the browser), a one-command verification, live journeys on CKB testnet with real Fiber payments, and a real-browser rehearsal of the mainnet rules on testnet.
+Ownd is tested at every layer: 867 automated tests (784 unit and integration, 83 in the browser), a one-command verification, live journeys on CKB testnet with real Fiber payments, and a real-browser rehearsal of the mainnet rules on testnet.
 See [docs/testing.md](docs/testing.md) for the full inventory and how to run each suite.

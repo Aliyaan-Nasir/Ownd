@@ -15,6 +15,7 @@ function routes(dir = APP): RegExp[] {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) out.push(...routes(path));
+    else if (dir === APP && (name === "sitemap.ts" || name === "robots.ts")) out.push(name === "sitemap.ts" ? /^\/sitemap\.xml$/ : /^\/robots\.txt$/);
     else if (name === "page.tsx" || name === "route.ts") {
       const segments = relative(APP, dir)
         .split(sep)

@@ -5,7 +5,7 @@ Each network is its own deployment: its own web build, API, database, Fiber node
 The site's **Testnet | Mainnet** switch is a plain link between the two, so wallets, browser storage and passkeys never mix.
 
 Testnet is the free demo with test CKB.
-Mainnet is a contained pilot with real CKB, where every amount is small and capped; it is live at https://ownd-mainnet.vercel.app, and its first real purchase is recorded in [evidence.md](evidence.md).
+Mainnet is a contained pilot with real CKB, where every amount is small and capped; it is live at https://mainnet.tryownd.site, and its first real purchase is recorded in [evidence.md](evidence.md).
 On mainnet the two bundled games are paid to Ownd's own developer node; a developer who lists a game is paid on their own Fiber node, or in a pilot account Ownd holds for them (custodial) until they connect one.
 
 ## What changes on mainnet
@@ -92,8 +92,8 @@ The licence deposit stays in the player's licence cell.
 1. Send CKB on mainnet to the treasury address printed by `pnpm ops src/keys.ts treasury-main`.
 2. `pnpm ops src/mainnet-fund.ts` funds `hub-main`, `dev-main` and `wt-main` and splits the hub's balance into cells (`--dry-run` first).
 3. On the host, open the hub's channel to the developer node: `pnpm ops src/open-dev-channel.ts hub-main dev-main 1100`.
-4. Check `https://api.main.35-224-0-63.sslip.io/api/network` reports `admitting: true`.
-5. Real-browser run: `E2E_MINUTE_MS=60000 pnpm ops src/harness/e2e-deposit.ts https://ownd-mainnet.vercel.app treasury-main 1500 <return address>` (about 50 minutes).
+4. Check `https://api.mainnet.tryownd.site/api/network` reports `admitting: true`.
+5. Real-browser run: `E2E_MINUTE_MS=60000 pnpm ops src/harness/e2e-deposit.ts https://mainnet.tryownd.site treasury-main 1500 <return address>` (about 50 minutes).
    The run plays to ownership, mints the licence, verifies it on chain, cashes out the channel and sends the wallet's remaining CKB to the return address; after any failure it does the same, and if that fails it keeps the browser open, the only way back into that wallet (a test passkey exported from Chrome's virtual authenticator loses its PRF secret, so it cannot reopen the wallet).
    The licence's deposit (about 434 CKB) stays in that test wallet's licence cell.
    A purchase on your own device instead keeps the licence in a wallet you control.

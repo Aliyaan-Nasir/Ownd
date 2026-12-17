@@ -16,7 +16,7 @@ test.describe("mainnet build", () => {
     await expect(page.getByTestId("game-card-elevator-saga")).toBeVisible();
     const sw = page.getByRole("navigation", { name: "Network" });
     await expect(sw.getByText("Mainnet")).toHaveAttribute("aria-current", "true");
-    await expect(page.getByTestId("network-switch")).toHaveAttribute("href", "https://ownd-rose.vercel.app/library");
+    await expect(page.getByTestId("network-switch")).toHaveAttribute("href", "https://tryownd.site/library");
     await expect(page.getByText("Prices settle in CKB on mainnet")).toBeVisible();
     await expect(page.getByTestId("guest-card")).toContainText("the free minutes need no CKB");
     await expect(page.getByTestId("guest-card")).toContainText("protect your wallet with a passkey and add your own CKB");
@@ -28,7 +28,7 @@ test.describe("mainnet build", () => {
     await expect(page.getByTestId("try-testnet")).toHaveCount(0);
     await page.goto("/g/elevator-saga");
     await expect(page.getByText(/protect it with a passkey and add your own CKB/)).toBeVisible();
-    await expect(page.getByTestId("network-switch")).toHaveAttribute("href", "https://ownd-rose.vercel.app/g/elevator-saga");
+    await expect(page.getByTestId("network-switch")).toHaveAttribute("href", "https://tryownd.site/g/elevator-saga");
     await shot(page, "mainnet-game");
     await page.goto("/about");
     await expect(page.getByRole("heading", { name: "Running on mainnet" })).toBeVisible();
@@ -135,7 +135,7 @@ test.describe("mainnet build", () => {
     const network = page.getByTestId("settings-network");
     await expect(network).toContainText("Real CKB on CKB mainnet");
     await expect(network).toContainText("1 CKB = $0.00125 (2026-12-15)");
-    await expect(network.getByRole("link", { name: /Go to testnet/ })).toHaveAttribute("href", "https://ownd-rose.vercel.app/settings");
+    await expect(network.getByRole("link", { name: /Go to testnet/ })).toHaveAttribute("href", "https://tryownd.site/settings");
     await expect(page.getByTestId("settings-protection")).toContainText("Protected");
     await shot(page, "mainnet-settings");
   });

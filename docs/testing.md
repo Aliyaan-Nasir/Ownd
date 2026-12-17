@@ -11,21 +11,21 @@ Ownd is tested at four layers: unit and integration tests in every package, brow
 
 | Package | What it covers | Tests |
 |---|---|---|
-| `packages/core` | Pricing in bigint shannons, the minute engine (meter reducer), evidence, licence format, API contract, design viewports, play token contract, network profiles, the display rate and each network's price range, play origin lists | 105 |
+| `packages/core` | Pricing in bigint shannons, the minute engine (meter reducer), evidence, licence format, API contract and its OpenAPI description, design viewports, play token contract, network profiles, the display rate and each network's price range, play origin lists | 109 |
 | `packages/fiber` | The typed fnn JSON-RPC client: retries, concurrency, typed calls | 8 |
 | `packages/shim` | The in-game pause shim and SDK: message protocol, allowed play origins and the lock to the parent's, input, pause and resume, play tokens | 109 |
 | `packages/builds` | Zip processing: limits, traversal, symlinks, zip bombs, decoding, builds | 41 |
 | `packages/wallet` | The in-browser Fiber wallet: keys, passkey wrapping, link loop, stall watchdog, identity, networks, deposits, withdraw, the watchtower URL and its reconnect | 34 |
 | `packages/chain` | On-chain licence verification against recorded testnet data; the issuer and explorer per network | 11 |
 | `packages/play-token` | The play token verifier (node:crypto and WebCrypto): expiry, wrong game, tampering, wrong key, rotation, malformed input | 30 |
-| `apps/api` | Every API route and job: sign-in, sessions, minutes, licences, payouts, dashboards, device checks, play tokens, mainnet rules, the admission gate, the watchtower relay and its link guard, settlement forwarding (including the watchtower key's second spender and the closing fee), lost-channel recovery, channel acceptance and mainnet invoices | 206 |
+| `apps/api` | Every API route and job (and every OpenAPI path against the route table): sign-in, sessions, minutes, licences, payouts, dashboards, device checks, play tokens, mainnet rules, the admission gate, the watchtower relay and its link guard, settlement forwarding (including the watchtower key's second spender and the closing fee), lost-channel recovery, channel acceptance and mainnet invoices | 209 |
 | `apps/gamehost` | Serving games on their own origins: headers (one or several play origins), pinning, traversal, TLS ask hook (and another host's) | 37 |
-| `apps/web` | The play controller (including the watchtower reconnect), play token delivery, the mainnet deposit flow, fit-to-screen math, the developer portal (prices, bounds and revenue at the mainnet rate), the read-only pilot dashboards, CSP, the event stream reopening after an API restart | 133 |
-| `apps/mcp` | The MCP server's tools and resources over in-memory, stdio and HTTP transports, on testnet and mainnet | 43 |
+| `apps/web` | The play controller (including the watchtower reconnect), play token delivery, the mainnet deposit flow, fit-to-screen math, the developer portal (prices, bounds and revenue at the mainnet rate), the read-only pilot dashboards, CSP, the event stream reopening after an API restart, and what the site publishes for agents (llms.txt, OpenAPI, the MCP description, robots, sitemap and JSON-LD) | 142 |
+| `apps/mcp` | The MCP server's tools and resources over in-memory, stdio and HTTP transports, on testnet and mainnet | 44 |
 | `examples/multiplayer` | Dot Board's server: valid tokens connect, expired, forged and wrong-game tokens are refused, players are cut off when tokens stop | 10 |
-| **Total** | | **767** |
+| **Total** | | **784** |
 
-Plus **83 Playwright browser tests** (`apps/web/e2e`: 75 on the testnet build, 8 on the mainnet build): **850 automated tests** in all, every one passing.
+Plus **83 Playwright browser tests** (`apps/web/e2e`: 75 on the testnet build, 8 on the mainnet build): **867 automated tests** in all, every one passing.
 
 Highlights:
 - **The minute engine** (`packages/core`): property tests drive 120,000 random events (ticks, input, tab switches, network drops, wallet state, payments) and check that play never passes the paid boundary, that at most one payment is ever outstanding, and that only the next minute is paid.

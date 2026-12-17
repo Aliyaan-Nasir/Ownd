@@ -10,7 +10,8 @@ set -euo pipefail
 HOST=${OWND_HOST:-35.224.0.63}
 KEY=${OWND_SSH_KEY:-$HOME/.ssh/ownd_gce}
 DOMAIN=${OWND_DOMAIN:-35-224-0-63.sslip.io}
-MAIN_SITE=${OWND_MAIN_SITE:-https://ownd-mainnet.vercel.app}
+MAIN_SITE=${OWND_MAIN_SITE:-https://mainnet.tryownd.site}
+MAIN_API=${OWND_MAIN_API:-https://api.mainnet.tryownd.site}
 USD_PER_CKB=${OWND_USD_PER_CKB:-0.00125}
 USD_RATE_DATE=${OWND_USD_RATE_DATE:-2026-12-15}
 cd "$(git rev-parse --show-toplevel)"
@@ -24,7 +25,7 @@ for k in hub-main dev-main wt-main licence-main wt-test play-token play-token-ma
     rm -f /tmp/ownd-$k.key"
 done
 
-ssh -i "$KEY" "deploy@$HOST" "DOMAIN=$DOMAIN MAIN_SITE=$MAIN_SITE USD_PER_CKB=$USD_PER_CKB USD_RATE_DATE=$USD_RATE_DATE bash -s" <<'REMOTE'
+ssh -i "$KEY" "deploy@$HOST" "DOMAIN=$DOMAIN MAIN_SITE=$MAIN_SITE MAIN_API=$MAIN_API USD_PER_CKB=$USD_PER_CKB USD_RATE_DATE=$USD_RATE_DATE bash -s" <<'REMOTE'
 set -euo pipefail
 as_ownd() { sudo -u ownd -H bash -lc "cd /opt/ownd/ops && $*"; }
 
@@ -88,7 +89,7 @@ write_env /etc/ownd/mcp-main.env <<EOF
 OWND_NETWORK=mainnet
 OWND_USD_PER_CKB=$USD_PER_CKB
 OWND_USD_RATE_DATE=$USD_RATE_DATE
-OWND_API_URL=https://api.main.$DOMAIN
+OWND_API_URL=$MAIN_API
 OWND_SITE_URL=$MAIN_SITE
 OWND_MCP_PORT=43007
 EOF

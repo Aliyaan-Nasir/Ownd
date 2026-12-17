@@ -4,6 +4,7 @@ Every number below comes from a recorded run with fnn v0.10.1 (hub and developer
 Runs are on Fiber testnet unless they say they ran on CKB mainnet with real CKB, as the first mainnet purchase and the mainnet cleared-browser drill did.
 Transaction links open the CKB testnet explorer; the mainnet sections give their transaction hashes.
 The scripts that produced them are in `ops/src/spikes/` and `ops/src/harness/`, and each can be re-run with the command shown.
+The sites now live at https://tryownd.site (testnet) and https://mainnet.tryownd.site (mainnet); runs below name the address they ran on, and those earlier vercel.app addresses still serve.
 
 ## Money path (spike 1, native and browser payer)
 

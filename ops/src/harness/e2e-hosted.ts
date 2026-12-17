@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { chromium, type Page } from "playwright";
 import { VAR_DIR } from "../lib/paths";
 
-const BASE = (process.argv[2] ?? "https://ownd-rose.vercel.app").replace(/\/$/, "");
+const BASE = (process.argv[2] ?? "https://tryownd.site").replace(/\/$/, "");
 const PAID = Number(process.argv[3] ?? 2);
 /** E2E_GAME: the game to play (default cube-composer). */
 const GAME = process.env.E2E_GAME ?? "cube-composer";

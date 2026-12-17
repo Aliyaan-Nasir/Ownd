@@ -39,9 +39,9 @@ fi
 if [ "$WHAT" = web ] || [ "$WHAT" = all ]; then
   # Not "cmd && echo": set -e ignores a failure inside an && list, and a failed deploy went by silently once.
   if ! vercel deploy --prod --yes >/dev/null; then echo "web deploy FAILED" >&2; exit 1; fi
-  echo "web deployed: https://ownd-rose.vercel.app"
+  echo "web deployed: https://tryownd.site"
 fi
 if [ "$WHAT" = web-main ] || [ "$WHAT" = all ]; then
   if ! vercel deploy --prod --yes --project ownd-mainnet >/dev/null; then echo "mainnet web deploy FAILED" >&2; exit 1; fi
-  echo "mainnet web deployed: https://ownd-mainnet.vercel.app"
+  echo "mainnet web deployed: https://mainnet.tryownd.site"
 fi
