@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IS_MAINNET, IS_MOCK, rateNote } from "../../lib/env";
+import { REPO_URL, VIDEO_URL, X_URL } from "../../lib/site";
 import { OutArrow } from "../landing/Arrows";
 import { PrefetchLink } from "./PrefetchLink";
 import { NameBand } from "./NameBand";
@@ -34,6 +35,9 @@ const GROUPS: { title: string; links: FooterLink[] }[] = [
       { href: "/about", label: "How it works", kind: "site" },
       { href: "/play/diagnostics", label: "Phone check", kind: "page" },
       { href: "/llms.txt", label: "llms.txt", kind: "page" },
+      { href: VIDEO_URL, label: "Demo video", kind: "page" },
+      { href: REPO_URL, label: "GitHub", kind: "page" },
+      { href: X_URL, label: "X", kind: "page" },
     ],
   },
 ];

@@ -5,6 +5,8 @@
 This file is for agents reading the repository. The live sites serve their own llms.txt (https://tryownd.site/llms.txt).
 Ownd is source-available under the Ownd Community License 1.0 (LICENSE): anyone may run, study, change and share it; building it into a different product needs written permission.
 Repository: https://github.com/Aliyaan-Nasir/Ownd
+Demo video: https://youtu.be/VG-hu4xF3U0
+X: https://x.com/TryOwnd
 
 ## Start here
 

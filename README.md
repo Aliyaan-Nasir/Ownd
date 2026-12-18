@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/VG-hu4xF3U0"><b>Watch the demo</b></a> ·
   <a href="docs/review.md"><b>Review in 10 minutes</b></a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -23,7 +24,8 @@
   <a href="#run-it-locally">Run it</a> ·
   <a href="#quality">Quality</a> ·
   <a href="#for-ai-agents">Agents</a> ·
-  <a href="#repository">Repository</a>
+  <a href="#repository">Repository</a> ·
+  <a href="https://x.com/TryOwnd">X</a>
 </p>
 
 ---

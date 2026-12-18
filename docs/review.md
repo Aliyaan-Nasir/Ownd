@@ -3,6 +3,9 @@
 A guide for reviewers and AI agents: what to try, what to read, how to run the tests and how to check the on-chain claims yourself.
 Commands run from the repository root unless they change directory, and every transaction hash below is a full hash from [evidence.md](evidence.md) or the [README](../README.md#ownership-on-chain).
 
+Watch the 6-minute demo first if you like: https://youtu.be/VG-hu4xF3U0 (testnet and a live mainnet run with real CKB).
+Updates: https://x.com/TryOwnd
+
 ## 1. Try it (no setup)
 
 | | Site | Money |

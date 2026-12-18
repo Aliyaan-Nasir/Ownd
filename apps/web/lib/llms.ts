@@ -1,7 +1,7 @@
 /** The text served at /llms.txt and /llms-full.txt (https://llmstxt.org), built from live game data. */
 import type { GamePublic } from "@ownd/core";
 import { CHAIN, explorerTxUrl, IS_MAINNET, NETWORK, NETWORK_RULES, OTHER_NETWORK_URL, rateNote } from "./env";
-import { API_URL, centsPerMinute, dollars, HOSTED, MCP_URL, REPO_URL, SITE_URL, TAGLINE } from "./site";
+import { API_URL, centsPerMinute, dollars, HOSTED, MCP_URL, REPO_URL, SITE_URL, TAGLINE, VIDEO_URL, X_URL } from "./site";
 
 /** A licence minted by a player's own key on each network (docs/evidence.md and the README); both verify 11 of 11 checks. */
 export const EXAMPLE_LICENCE_TX = {
@@ -27,6 +27,8 @@ export function llmsTxt(games: GamePublic[]): string {
 ${IS_MAINNET ? `Every payment is a real Fiber payment in CKB on mainnet, shown in dollars at ${rateNote()}; amounts are capped for the pilot.` : "Prices are shown in dollars at a fixed 1 CKB = 1 cent; every payment is a real Fiber payment on CKB testnet with test money."}${OTHER_NETWORK_URL ? `\nOwnd also runs on ${IS_MAINNET ? "CKB testnet, free with test CKB" : "CKB mainnet with real CKB"}: ${OTHER_NETWORK_URL}/llms.txt` : ""}
 Developers receive 90% of every minute on their own Fiber node within a second; Ownd keeps 10% as the hub's routing fee.
 Source: ${REPO_URL} (source-available under the Ownd Community License 1.0).
+Demo video: ${VIDEO_URL}
+X: ${X_URL}
 
 ## Games
 

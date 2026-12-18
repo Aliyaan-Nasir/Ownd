@@ -8,6 +8,8 @@ export const HOSTED = {
   mainnet: { site: "https://mainnet.tryownd.site", api: "https://api.mainnet.tryownd.site", mcp: "https://mcp.mainnet.tryownd.site/mcp" },
 } as const;
 export const REPO_URL = "https://github.com/Aliyaan-Nasir/Ownd";
+export const VIDEO_URL = "https://youtu.be/VG-hu4xF3U0";
+export const X_URL = "https://x.com/TryOwnd";
 
 const hosted = HOSTED[NETWORK];
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || hosted.site).replace(/\/$/, "");
